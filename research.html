@@ -1,1 +1,601 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Water–Energy–Food Nexus Lab at BITS Pilani, Goa Campus. Research in membrane technology, sustainable water and energy systems, bioprocesses, AI and digital twins."><meta name="theme-color" content="#073b63"><title>Research | WEN LAB</title><link rel="icon" href="assets/wen-lab-logo.webp"><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><img src="assets/wen-lab-logo.webp" alt="WEN LAB logo"><span><b>WEN LAB</b><small>Water–Energy–Food Nexus Lab</small></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html" aria-current="page">Research</a><a href="projects.html">Projects</a><a href="facilities.html">Technologies</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="opportunities.html">Opportunities</a><a href="contact.html">Contact</a></nav></header><main id="main"><section class="page-hero"><p class="eyebrow">WHAT WE INVESTIGATE</p><h1>Research themes</h1><p class="lead">Connecting engineering fundamentals with sustainable technologies and intelligent systems.</p></section><section class="section research-list"><article id="membranes" class="research-row"><div class="number">01</div><div><h2>Advanced membrane technologies</h2><p>Polymeric and ceramic membranes, microfiltration and ultrafiltration, responsive membranes, membrane bioreactors, separation processes and desalination.</p><div class="chips"><span>MF / UF</span><span>Membrane bioreactors</span><span>Desalination</span><span>Responsive materials</span></div></div></article><article id="bioprocess" class="research-row"><div class="number">02</div><div><h2>Algal bioprocesses & bioenergy</h2><p>Photobioreactor engineering, Chlorella cultivation, algal biomass production, wastewater treatment and pathways towards biofuel and resource recovery.</p><div class="chips"><span>Photobioreactors</span><span>Chlorella</span><span>Wastewater</span><span>Bioenergy</span></div></div></article><article id="digital" class="research-row"><div class="number">03</div><div><h2>AI, machine learning & digital twins</h2><p>Data-driven and physics-based digital twins, edge–cloud architectures, process monitoring, predictive modelling and optimization for sustainable infrastructure.</p><div class="chips"><span>Physics-based models</span><span>AI / ML</span><span>Edge–cloud</span><span>Optimization</span></div></div></article><article class="research-row"><div class="number">04</div><div><h2>Sustainable water & energy systems</h2><p>Solar-powered reverse osmosis, decentralized water treatment, water access solutions and integrated water–energy system design.</p><div class="chips"><span>Solar RO</span><span>Decentralized systems</span><span>Water–energy nexus</span></div></div></article><article class="research-row"><div class="number">05</div><div><h2>Sustainable biomanufacturing</h2><p>Bioreactor and agitated-vessel engineering, energy-efficient mixing and aeration, thermal management, and resource-efficient cultivated meat processes.</p><div class="chips"><span>Bioreactors</span><span>Mixing & aeration</span><span>Thermal management</span></div></div></article><article class="research-row"><div class="number">06</div><div><h2>Thermodynamics & process engineering</h2><p>Thermodynamic modelling, equations of state, transport phenomena, process design and engineering education through historical and applied perspectives.</p><div class="chips"><span>Thermodynamics</span><span>Transport phenomena</span><span>Process design</span></div></div></article></section></main><footer class="footer"><div class="footer-top"><div class="footer-brand"><img src="assets/wen-lab-logo.webp" alt=""><div><b>WEN LAB</b><p>Water–Energy–Food Nexus Lab<br>People · Technology · Solutions</p></div></div><div><b>Explore</b><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="opportunities.html">Opportunities</a></div><div><b>Location</b><p>BITS Pilani, K K Birla Goa Campus<br>Goa 403726, India</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus</span><span>Built for research, collaboration and impact.</span></div></footer><script src="script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Research themes of the Water-Energy-Food Nexus Lab, BITS Pilani Goa Campus.">
+<meta name="theme-color" content="#073b63">
+<title>Research | WEN LAB</title>
+
+<link rel="icon" href="assets/wen-lab-logo.webp">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+
+/* HERO SECTION */
+
+.research-hero {
+  padding: 76px 7% 68px;
+  background: linear-gradient(120deg,#edf7fa,#ffffff,#f1f8f2);
+  border-bottom: 1px solid #dce8ed;
+}
+
+.research-hero .eyebrow {
+  color: #27856f;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.research-hero h1 {
+  color: #073b63;
+  font-size: clamp(2.7rem,5vw,4.5rem);
+  line-height: 1.1;
+  max-width: 950px;
+  margin: 18px 0;
+}
+
+.research-hero .lead {
+  color: #526c7d;
+  max-width: 790px;
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+/* INTRODUCTION */
+
+.research-intro {
+  max-width: 850px;
+  margin-bottom: 35px;
+}
+
+.research-intro h2 {
+  color: #073b63;
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.research-intro p {
+  color: #647986;
+  line-height: 1.85;
+  font-size: .98rem;
+}
+
+/* HORIZONTAL RESEARCH THEMES */
+
+.research-list {
+  border-top: 1px solid #dce5e9;
+}
+
+.research-item {
+  display: grid;
+  grid-template-columns: 85px minmax(0,1fr);
+  gap: 24px;
+  padding: 36px 0;
+  border-bottom: 1px solid #dce5e9;
+  transition: background .2s ease;
+}
+
+.research-item:hover {
+  background: linear-gradient(90deg,#f8fbfb,transparent);
+}
+
+.research-number {
+  color: #94c9c1;
+  font-size: 2rem;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  padding-top: 1px;
+}
+
+.research-content h2 {
+  color: #073b63;
+  font-size: 1.42rem;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+.research-content p {
+  color: #627986;
+  font-size: .96rem;
+  line-height: 1.85;
+  max-width: 900px;
+  margin: 0 0 18px;
+}
+
+/* RESEARCH TAGS */
+
+.research-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.research-tags span {
+  display: inline-block;
+  padding: 7px 13px;
+  border: 1px solid #d8e5e7;
+  border-radius: 30px;
+  color: #496574;
+  background: #fff;
+  font-size: .76rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+
+/* RESEARCH PHILOSOPHY */
+
+.research-foundation {
+  margin-top: 65px;
+  padding: 38px 40px;
+  border-radius: 16px;
+  background: linear-gradient(110deg,#073b63,#087da5);
+}
+
+.research-foundation .eyebrow {
+  color: #9cd6d0;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.research-foundation h2 {
+  color: #fff;
+  font-size: 1.8rem;
+  margin: 12px 0;
+}
+
+.research-foundation p {
+  color: #d7e9f1;
+  max-width: 850px;
+  line-height: 1.85;
+  margin: 0;
+}
+
+.foundation-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.foundation-item {
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 10px;
+  color: white;
+  background: rgba(255,255,255,.07);
+  font-size: .88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* CLOSING */
+
+.research-closing {
+  margin-top: 45px;
+  padding: 28px 0;
+}
+
+.research-closing h2 {
+  color: #073b63;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.research-closing p {
+  color: #647986;
+  max-width: 850px;
+  line-height: 1.85;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:800px) {
+  .foundation-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .research-item {
+    grid-template-columns: 65px minmax(0,1fr);
+    gap: 17px;
+  }
+}
+
+@media(max-width:600px) {
+
+  .research-hero {
+    padding: 52px 22px;
+  }
+
+  .research-item {
+    grid-template-columns: 48px minmax(0,1fr);
+    gap: 12px;
+    padding: 28px 0;
+  }
+
+  .research-number {
+    font-size: 1.55rem;
+  }
+
+  .research-content h2 {
+    font-size: 1.17rem;
+  }
+
+  .research-content p {
+    font-size: .91rem;
+  }
+
+  .research-tags {
+    gap: 7px;
+  }
+
+  .research-tags span {
+    font-size: .71rem;
+    padding: 6px 10px;
+  }
+
+  .research-foundation {
+    padding: 27px 22px;
+  }
+
+  .research-foundation h2 {
+    font-size: 1.5rem;
+  }
+
+  .foundation-grid {
+    grid-template-columns: repeat(2,1fr);
+    gap: 9px;
+  }
+
+  .foundation-item {
+    padding: 13px 8px;
+    font-size: .78rem;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .research-item {
+    transition: none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+<a class="brand" href="index.html">
+<img src="assets/wen-lab-logo.webp" alt="WEN LAB logo">
+<span>
+<b>WEN LAB</b>
+<small>Water–Energy–Food Nexus Lab</small>
+</span>
+</a>
+
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+<nav class="nav">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="research.html" aria-current="page">Research</a>
+<a href="projects.html">Projects</a>
+<a href="facilities.html">Technologies</a>
+<a href="people.html">People</a>
+<a href="publications.html">Publications</a>
+<a href="opportunities.html">Opportunities</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+
+<section class="research-hero">
+
+<p class="eyebrow">WHAT WE INVESTIGATE</p>
+
+<h1>Research at the Water–Energy–Food Nexus</h1>
+
+<p class="lead">
+Connecting engineering fundamentals, advanced materials
+and intelligent systems to address complex sustainability
+challenges. Our research integrates chemical engineering,
+materials science, thermodynamics and computational methods
+to develop sustainable technologies.
+</p>
+
+</section>
+
+<section class="section">
+
+<!-- INTRODUCTION -->
+
+<div class="research-intro">
+
+<p class="section-eyebrow">OUR RESEARCH DIRECTIONS</p>
+
+<h2>Five interconnected research themes</h2>
+
+<p>
+Our research spans fundamental engineering science and
+technology development. By combining experimental
+investigations, mathematical modelling and computational
+approaches, we explore solutions to interconnected
+challenges in water, energy, food and sustainable
+biomanufacturing.
+</p>
+
+</div>
+
+<!-- FIVE RESEARCH THEMES -->
+
+<div class="research-list">
+
+<!-- THEME 1 -->
+
+<article class="research-item">
+
+<div class="research-number">01</div>
+
+<div class="research-content">
+
+<h2>Advanced Membrane Technologies</h2>
+
+<p>
+Development and application of polymeric and ceramic
+membranes for advanced separation processes, including
+microfiltration, ultrafiltration, responsive membranes,
+membrane bioreactors and desalination. Research focuses
+on membrane materials, transport mechanisms, separation
+performance and process intensification.
+</p>
+
+<div class="research-tags">
+<span>MF / UF</span>
+<span>Polymeric & Ceramic Membranes</span>
+<span>Membrane Bioreactors</span>
+<span>Desalination</span>
+<span>Responsive Materials</span>
+</div>
+
+</div>
+</article>
+
+<!-- THEME 2 -->
+
+<article class="research-item">
+
+<div class="research-number">02</div>
+
+<div class="research-content">
+
+<h2>Algal Bioprocesses &amp; Bioenergy</h2>
+
+<p>
+Engineering microalgal cultivation and photobioreactor
+systems for wastewater treatment, biomass production
+and bioenergy applications. Research includes
+membrane-integrated algal bioreactors, cultivation
+optimisation, gas-liquid interactions, biomass
+valorisation and biofuel production.
+</p>
+
+<div class="research-tags">
+<span>Chlorella</span>
+<span>Photobioreactors</span>
+<span>Algal Biomass</span>
+<span>Membrane Bioreactors</span>
+<span>Wastewater Treatment</span>
+<span>Biofuel</span>
+</div>
+
+</div>
+</article>
+
+<!-- THEME 3 -->
+
+<article class="research-item">
+
+<div class="research-number">03</div>
+
+<div class="research-content">
+
+<h2>AI, Machine Learning &amp; Digital Twins</h2>
+
+<p>
+Development of data-driven and physics-based digital
+twins for sustainable engineering systems. Research
+integrates process modelling, machine learning,
+edge–cloud architectures, real-time monitoring,
+predictive modelling and intelligent optimisation
+for complex process systems.
+</p>
+
+<div class="research-tags">
+<span>Physics-Based Models</span>
+<span>AI / ML</span>
+<span>Digital Twins</span>
+<span>Edge–Cloud Systems</span>
+<span>Predictive Modelling</span>
+<span>Optimisation</span>
+</div>
+
+</div>
+</article>
+
+<!-- THEME 4 -->
+
+<article class="research-item">
+
+<div class="research-number">04</div>
+
+<div class="research-content">
+
+<h2>Sustainable Water &amp; Energy Systems</h2>
+
+<p>
+Design and integration of sustainable water and energy
+systems, including solar-powered reverse osmosis,
+decentralized water treatment, water access solutions
+and energy-efficient separation processes. Research
+explores integrated water–energy systems, energy
+recovery and resource-efficient engineering.
+</p>
+
+<div class="research-tags">
+<span>Solar RO</span>
+<span>Desalination</span>
+<span>Decentralized Systems</span>
+<span>Energy Recovery</span>
+<span>Water–Energy Nexus</span>
+</div>
+
+</div>
+</article>
+
+<!-- THEME 5 -->
+
+<article class="research-item">
+
+<div class="research-number">05</div>
+
+<div class="research-content">
+
+<h2>Sustainable Biomanufacturing</h2>
+
+<p>
+Engineering energy-efficient bioprocesses and
+biomanufacturing systems, with emphasis on
+bioreactor and agitated-vessel design, mixing,
+aeration, oxygen transfer, thermal management
+and resource utilisation. Research includes
+process intensification and resource-efficient
+cultivated meat production.
+</p>
+
+<div class="research-tags">
+<span>Bioreactors</span>
+<span>Mixing &amp; Aeration</span>
+<span>Oxygen Transfer</span>
+<span>Thermal Management</span>
+<span>Cultivated Meat</span>
+</div>
+
+</div>
+</article>
+
+</div>
+
+<!-- RESEARCH FOUNDATION -->
+
+<section class="research-foundation">
+
+<p class="eyebrow">OUR SCIENTIFIC FOUNDATION</p>
+
+<h2>From Fundamental Science to Translational Engineering</h2>
+
+<p>
+Our research is grounded in core engineering principles.
+We combine fundamental understanding with experimental
+and computational tools to develop technologies that
+can be translated into practical applications.
+</p>
+
+<div class="foundation-grid">
+
+<div class="foundation-item">Transport Phenomena</div>
+
+<div class="foundation-item">Thermodynamics</div>
+
+<div class="foundation-item">Materials Science</div>
+
+<div class="foundation-item">Process Engineering</div>
+
+</div>
+
+</section>
+
+<!-- CLOSING -->
+
+<section class="research-closing">
+
+<h2>Engineering for a Sustainable Tomorrow</h2>
+
+<p>
+At WEN LAB, we believe that the future of sustainable
+technology lies in connecting disciplines. Our research
+brings together materials, processes, systems and
+computational intelligence to address real-world
+challenges across the water–energy–food nexus.
+</p>
+
+</section>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="footer-top">
+
+<div class="footer-brand">
+
+<img src="assets/wen-lab-logo.webp" alt="WEN LAB">
+
+<div>
+<b>WEN LAB</b>
+<p>
+Water–Energy–Food Nexus Lab<br>
+People · Technology · Solutions
+</p>
+</div>
+
+</div>
+
+<div>
+<b>Explore</b>
+<a href="research.html">Research</a>
+<a href="projects.html">Projects</a>
+<a href="opportunities.html">Opportunities</a>
+</div>
+
+<div>
+<b>Location</b>
+<p>
+BITS Pilani, K K Birla Goa Campus<br>
+Goa 403726, India
+</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>
+© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus
+</span>
+
+<span>Built for research, collaboration and impact.</span>
+
+</div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
