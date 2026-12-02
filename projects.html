@@ -1,545 +1,726 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Grant-supported research projects of the Water–Energy–Food Nexus Lab, BITS Pilani Goa Campus.">
-  <meta name="theme-color" content="#073b63">
-  <title>Grants & Projects | WEN LAB</title>
-  <link rel="icon" href="assets/wen-lab-logo.webp">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Funded research projects of WEN LAB, BITS Pilani Goa.">
+<meta name="theme-color" content="#073b63">
+<title>Grants & Projects | WEN LAB</title>
 
-  <style>
-    .grants-hero {
-      position: relative;
-      overflow: hidden;
-      padding: 76px max(7vw,28px) 62px;
-      background: radial-gradient(circle at 88% 15%,#d8f4ee 0,transparent 26%),linear-gradient(125deg,#eff8fb 0%,#fff 58%,#f1f8ed 100%);
-      border-bottom: 1px solid var(--line);
-    }
+<link rel="icon" href="assets/wen-lab-logo.webp">
+<link rel="stylesheet" href="styles.css">
 
-    .grants-hero:after {
-      content: "";
-      position: absolute;
-      width: 360px;
-      height: 360px;
-      border: 1px solid #8dcfc5;
-      border-radius: 50%;
-      right: 7%;
-      top: -210px;
-      box-shadow: 0 0 0 24px #8dcfc51a,0 0 0 50px #8dcfc510;
-      pointer-events: none;
-    }
+<style>
+.project-hero {
+  padding: 75px 7%;
+  background: linear-gradient(120deg,#edf7fa,#ffffff,#eff8f2);
+  border-bottom: 1px solid #dce8ed;
+}
 
-    .grants-hero h1 {
-      position: relative;
-      z-index: 1;
-      color: var(--navy);
-      font-size: clamp(2.65rem,5.2vw,4.7rem);
-      max-width: 850px;
-      margin-bottom: 18px;
-    }
+.project-hero .eyebrow,
+.section-eyebrow {
+  color: #27856f;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
 
-    .grants-hero .eyebrow,
-    .grants-hero .lead {
-      position: relative;
-      z-index: 1;
-    }
+.project-hero h1 {
+  color: #073b63;
+  font-size: clamp(2.6rem,5vw,4.4rem);
+  line-height: 1.1;
+  margin: 18px 0;
+  max-width: 850px;
+}
 
-    .grants-hero .lead {
-      max-width: 780px;
-    }
+.project-hero h2 {
+  color: #087da5;
+  font-size: clamp(1.2rem,2.2vw,1.65rem);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
 
-    .grant-intro {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 30px;
-    }
+.project-hero .lead {
+  color: #526c7d;
+  max-width: 780px;
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
 
-    .grant-intro h2 {
-      color: var(--navy);
-      margin: 0;
-    }
+/* Funding highlight */
 
-    .grant-intro p {
-      max-width: 520px;
-      color: var(--muted);
-      margin: 0;
-    }
+.funding-highlight {
+  background: linear-gradient(110deg,#073b63,#087da5);
+  border-radius: 16px;
+  padding: 32px;
+  margin: 35px 0 25px;
+  color: white;
+}
 
-    .grant-grid {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 20px;
-    }
+.funding-label {
+  font-size: .75rem;
+  letter-spacing: .14em;
+  font-weight: 800;
+  color: #d7e9f1;
+}
 
-    .grant-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      min-height: 315px;
-      padding: 25px 25px 22px;
-      border: 1px solid #dce8ed;
-      border-radius: 18px;
-      background: linear-gradient(155deg,#fff 0%,#fff 72%,#f5faf9 100%);
-      box-shadow: 0 8px 26px rgba(6,54,82,.055);
-      transition: transform .2s ease,box-shadow .2s ease,border-color .2s ease;
-    }
+.funding-amount {
+  font-size: clamp(2.5rem,5vw,4rem);
+  font-weight: 800;
+  margin: 10px 0;
+  line-height: 1.2;
+}
 
-    .grant-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 36px rgba(6,54,82,.10);
-      border-color: #acd7d1;
-    }
+.funding-amount .usd {
+  font-size: .48em;
+  font-weight: 600;
+  white-space: nowrap;
+}
 
-    .grant-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 19px;
-    }
+.funding-description {
+  color: #d7e9f1;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 750px;
+}
 
-    .grant-icon {
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: #e8f5f5;
-      color: var(--blue);
-      font-size: 1.35rem;
-    }
+/* Portfolio statistics */
 
-    .grant-role {
-      font-size: .68rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      font-weight: 800;
-      color: #397e42;
-      background: #eef7e9;
-      border: 1px solid #dcebd2;
-      border-radius: 30px;
-      padding: 6px 10px;
-      white-space: nowrap;
-    }
+.portfolio-stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+  margin: 25px 0 65px;
+}
 
-    .grant-role.copi {
-      color: #087da5;
-      background: #eaf6fa;
-      border-color: #d3eaf1;
-    }
+.stat-card {
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #dce8ed;
+  border-radius: 13px;
+  text-align: center;
+}
 
-    .grant-role.institutional {
-      color: #66788a;
-      background: #f2f5f7;
-      border-color: #e2e8ec;
-    }
+.stat-card strong {
+  display: block;
+  font-size: 2.2rem;
+  color: #087da5;
+  margin-bottom: 5px;
+}
 
-    .grant-card h3 {
-      font-size: 1.17rem;
-      line-height: 1.38;
-      color: var(--navy);
-      margin: 0 0 13px;
-    }
+.stat-card span {
+  color: #627b89;
+  font-size: .85rem;
+  font-weight: 600;
+}
 
-    .grant-funder {
-      font-size: .88rem;
-      color: #526c7d;
-      margin: 0 0 16px;
-    }
+/* Research categories */
 
-    .grant-funder strong {
-      color: #244b63;
-    }
+.project-section {
+  margin: 55px 0;
+}
 
-    .grant-bottom {
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid #e5edf0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-    }
+.project-section h2 {
+  color: #073b63;
+  font-size: 1.75rem;
+  margin-bottom: 10px;
+}
 
-    .grant-amount-label {
-      font-size: .68rem;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      color: #78909d;
-      font-weight: 800;
-      display: block;
-      margin-bottom: 3px;
-    }
+.project-section .section-description {
+  color: #647986;
+  line-height: 1.7;
+  max-width: 780px;
+  margin-bottom: 25px;
+}
 
-    .grant-amount {
-      font-family: Manrope,sans-serif;
-      font-size: 1.45rem;
-      line-height: 1.1;
-      font-weight: 800;
-      letter-spacing: -.035em;
-      color: var(--blue);
-      white-space: nowrap;
-    }
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
 
-    .grant-kind {
-      font-size: .72rem;
-      color: #6e8795;
-      text-align: right;
-      max-width: 105px;
-    }
+/* Project cards */
 
-    .grant-note {
-      margin-top: 28px;
-      padding: 17px 20px;
-      border-radius: 12px;
-      background: #f2f8fa;
-      border: 1px solid #e0ebef;
-      color: #607486;
-      font-size: .84rem;
-    }
+.project-card {
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #dce8ed;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  transition: .2s ease;
+}
 
-    .grant-note strong {
-      color: var(--navy);
-    }
+.project-card:hover {
+  border-color: #8bc9c1;
+  box-shadow: 0 9px 25px rgba(7,59,99,.07);
+  transform: translateY(-3px);
+}
 
-    .grant-outro {
-      margin-top: 55px;
-      padding: 32px;
-      border-radius: 18px;
-      background: linear-gradient(110deg,#073b63,#087da5);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 30px;
-    }
+.project-card h3 {
+  color: #073b63;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  margin: 15px 0;
+}
 
-    .grant-outro h2 {
-      font-size: 1.65rem;
-      margin: 0 0 8px;
-      color: #fff;
-    }
+.project-role {
+  display: inline-block;
+  width: fit-content;
+  padding: 6px 11px;
+  border-radius: 30px;
+  background: #eef7e9;
+  color: #397e42;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
 
-    .grant-outro p {
-      margin: 0;
-      color: #d6e9f0;
-      max-width: 680px;
-    }
+.project-role.copi {
+  background: #eaf6fa;
+  color: #087da5;
+}
 
-    .grant-outro .outro-mark {
-      font-size: 2.7rem;
-      opacity: .9;
-      flex: 0 0 auto;
-    }
+.project-role.institutional {
+  background: #f1f3f5;
+  color: #637486;
+}
 
-    @media(max-width:950px) {
-      .grant-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-      }
+.project-agency {
+  color: #627b89;
+  font-size: .9rem;
+  margin-bottom: 20px;
+}
 
-      .grant-intro {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
+.project-agency strong {
+  color: #294c62;
+}
 
-    @media(max-width:600px) {
-      .grants-hero {
-        padding: 58px 22px 45px;
-      }
+.project-amount {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #e6edef;
+}
 
-      .grant-grid {
-        grid-template-columns: 1fr;
-      }
+.project-amount span {
+  display: block;
+  color: #7b929e;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
 
-      .grant-card {
-        min-height: 0;
-      }
+.project-amount strong {
+  display: block;
+  color: #087da5;
+  font-size: 1.5rem;
+  margin-top: 5px;
+}
 
-      .grant-outro {
-        padding: 25px;
-        align-items: flex-start;
-      }
+/* Closing section */
 
-      .grant-outro .outro-mark {
-        font-size: 2rem;
-      }
-    }
+.project-note {
+  margin-top: 35px;
+  padding: 20px;
+  border-left: 4px solid #087da5;
+  background: #f2f8fa;
+  color: #607486;
+  font-size: .86rem;
+  line-height: 1.7;
+}
 
-    @media(prefers-reduced-motion:reduce) {
-      .grant-card {
-        transition: none;
-      }
+.project-closing {
+  padding: 35px;
+  margin-top: 60px;
+  border-radius: 16px;
+  background: #073b63;
+  color: white;
+}
 
-      .grant-card:hover {
-        transform: none;
-      }
-    }
-  </style>
+.project-closing h2 {
+  color: white;
+  margin-bottom: 12px;
+}
+
+.project-closing p {
+  color: #d7e9f1;
+  max-width: 800px;
+  line-height: 1.8;
+}
+
+/* Responsive layout */
+
+@media(max-width:850px) {
+  .portfolio-stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .project-hero {
+    padding: 50px 22px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-stats {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 18px 10px;
+  }
+
+  .project-closing {
+    padding: 25px;
+  }
+
+  .funding-highlight {
+    padding: 25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .project-card {
+    transition: none;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
+</style>
 </head>
 
 <body>
-  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <a class="brand" href="index.html">
-      <img src="assets/wen-lab-logo.webp" alt="WEN LAB logo">
-      <span>
-        <b>WEN LAB</b>
-        <small>Water–Energy–Food Nexus Lab</small>
-      </span>
-    </a>
+<a class="skip" href="#main">Skip to content</a>
 
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<!-- HEADER -->
 
-    <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="research.html">Research</a>
-      <a href="projects.html" aria-current="page">Projects</a>
-      <a href="facilities.html">Technologies</a>
-      <a href="people.html">People</a>
-      <a href="publications.html">Publications</a>
-      <a href="opportunities.html">Opportunities</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
+<header class="site-header">
 
-  <main id="main">
+<a class="brand" href="index.html">
+<img src="assets/wen-lab-logo.webp" alt="WEN LAB logo">
+<span>
+<b>WEN LAB</b>
+<small>Water–Energy–Food Nexus Lab</small>
+</span>
+</a>
 
-    <section class="grants-hero">
-      <p class="eyebrow">RESEARCH SUPPORT · TRANSLATIONAL IMPACT</p>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-      <h1>Grants &amp; funded projects</h1>
+<nav class="nav">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="research.html">Research</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<a href="facilities.html">Technologies</a>
+<a href="people.html">People</a>
+<a href="publications.html">Publications</a>
+<a href="opportunities.html">Opportunities</a>
+<a href="contact.html">Contact</a>
+</nav>
 
-      <p class="lead">
-        A portfolio of externally and institutionally supported research
-        spanning resilient water systems, advanced membranes, clean energy,
-        wastewater treatment and data-driven technologies.
-      </p>
-    </section>
+</header>
 
-    <section class="section">
+<main id="main">
 
-      <div class="grant-intro">
-        <div>
-          <p class="eyebrow">THE FUNDING PORTFOLIO</p>
-          <h2>Research made possible through collaboration</h2>
-        </div>
+<!-- INTRODUCTION -->
 
-        <p>
-          The projects below are drawn from the Grants section of the
-          lab lead’s CV. Funding amounts and investigator roles are
-          presented as recorded there.
-        </p>
-      </div>
+<section class="project-hero">
 
-      <div class="grant-grid">
+<p class="eyebrow">WEN LAB · RESEARCH PORTFOLIO</p>
 
-        <article class="grant-card">
-          <div class="grant-top">
-            <span class="grant-icon">☀</span>
-            <span class="grant-role">Principal Investigator</span>
-          </div>
-          <h3>8 KLD Solar Driven Smart ATM “Mitha Jal” for Coastal Regions and Challenging Geographies Like Sundarbans</h3>
-          <p class="grant-funder"><strong>Funding agency:</strong> Resilience Action</p>
-          <div class="grant-bottom">
-            <div>
-              <span class="grant-amount-label">Grant support</span>
-              <span class="grant-amount">₹64.22 lakh</span>
-            </div>
-            <span class="grant-kind">Solar-powered water access</span>
-          </div>
-        </article>
+<h1>From Research to Real-World Impact</h1>
 
-        <article class="grant-card">
-          <div class="grant-top">
-            <span class="grant-icon">◉</span>
-            <span class="grant-role">Principal Investigator</span>
-          </div>
-          <h3>Designing, Testing, and Performance Evaluation of a Low-Cost Polymeric Membrane–Based Wastewater Treatment System</h3>
-          <p class="grant-funder"><strong>Funding agency:</strong> Water for People</p>
-          <div class="grant-bottom">
-            <div>
-              <span class="grant-amount-label">Grant support</span>
-              <span class="grant-amount">₹8 lakh</span>
-            </div>
-            <span class="grant-kind">Membrane-based treatment</span>
-          </div>
-        </article>
+<h2>Engineering solutions at the Water–Energy–Food Nexus</h2>
 
-        <article class="grant-card">
-          <div class="grant-top">
-            <span class="grant-icon">♻</span>
-            <span class="grant-role">Principal Investigator</span>
-          </div>
-          <h3>Development of Device for Recycling of Blackwater</h3>
-          <p class="grant-funder"><strong>Funding agency:</strong> Water for People</p>
-          <div class="grant-bottom">
-            <div>
-              <span class="grant-amount-label">Grant support</span>
-              <span class="grant-amount">₹17.93 lakh</span>
-            </div>
-            <span class="grant-kind">Water reuse &amp; sanitation</span>
-          </div>
-        </article>
+<p class="lead">
+Our research translates fundamental scientific understanding into
+practical technologies for water security, sustainable energy,
+resource recovery and environmental protection.
 
-        <article class="grant-card">
-          <div class="grant-top">
-            <span class="grant-icon">⚡</span>
-            <span class="grant-role">Principal Investigator</span>
-          </div>
-          <h3>Development of Next Generation Energy Technologies</h3>
-          <p class="grant-funder"><strong>Funding agency:</strong> Next-ChemX</p>
-          <div class="grant-bottom">
-            <div>
-              <span class="grant-amount-label">Grant support</span>
-              <span class="grant-amount">₹2.83 crore</span>
-            </div>
-            <span class="grant-kind">Energy technologies</span>
-          </div>
-        </article>
+Through interdisciplinary engineering and collaborative research,
+we aim to address challenges at the intersection of water and energy.
+</p>
 
-        <article class="grant-card">
-          <div class="grant-top">
-            <span class="grant-icon">▤</span>
-            <span class="grant-role">Principal Investigator</span>
-          </div>
-          <h3>Development of Advanced Software for Membrane</h3>
-          <p class="grant-funder"><strong>Funding agency:</strong> Ion Exchange India Pvt. Ltd.</p>
-          <div class="grant-bottom">
-            <div>
-              <span class="grant-amount-label">Grant support</span>
-              <span class="grant-amount">₹7.2 lakh</span>
-            </div>
-            <span class="grant-kind">Membrane software</span>
-          </div>
-        </article>
+</section>
 
-        <article class="grant-card">
-          <div class="grant-top">
-            <span class="grant-icon">💧</span>
-            <span class="grant-role">Principal Investigator</span>
-          </div>
-          <h3>Surface Water Purification for Handwash and Other Application for Rural India</h3>
-          <p class="grant-funder"><strong>Funding agency:</strong> DST – NIDHI PRAYAS</p>
-          <div class="grant-bottom">
-            <div>
-              <span class="grant-amount-label">Grant support</span>
-              <span class="grant-amount">₹10 lakh</span>
-            </div>
-            <span class="grant-kind">Rural water purification</span>
-          </div>
-        </article>
+<section class="section">
 
-        <article class="grant-card">
-          <div class="grant-top">
-            <span class="grant-icon">≈</span>
-            <span class="grant-role">Principal Investigator</span>
-          </div>
-          <h3>Studies on Hybrid Pressure Retarded Osmosis (PRO)–Reverse Osmosis (RO) System for Energy Generation Utilizing Hypersaline RO Reject Stream</h3>
-          <p class="grant-funder"><strong>Funding agency:</strong> DST – SERB</p>
-          <div class="grant-bottom">
-            <div>
-              <span class="grant-amount-label">Grant support</span>
-              <span class="grant-amount">₹36.30 lakh</span>
-            </div>
-            <span class="grant-kind">Salinity-gradient energy</span>
-          </div>
-        </article>
+<!-- FUNDING HIGHLIGHT -->
 
-        <article class="grant-card">
-          <div class="grant-top">
-            <span class="grant-icon">☼</span>
-            <span class="grant-role copi">Co-Principal Investigator</span>
-          </div>
-          <h3>Development of Photocatalyst Embedded Graphene Based Membranes for Treatment of Dye Containing Waste Water Under Sunlight</h3>
-          <p class="grant-funder"><strong>Funding agency:</strong> Aditya Birla Science and Technology Centre, Mumbai</p>
-          <div class="grant-bottom">
-            <div>
-              <span class="grant-amount-label">Grant support</span>
-              <span class="grant-amount">₹52 lakh</span>
-            </div>
-            <span class="grant-kind">Photocatalytic membranes</span>
-          </div>
-        </article>
+<div class="funding-highlight">
 
-        <article class="grant-card">
-          <div class="grant-top">
-            <span class="grant-icon">⌂</span>
-            <span class="grant-role institutional">Institutional grant</span>
-          </div>
-          <h3>Additional Research Grant</h3>
-          <p class="grant-funder"><strong>Funding institution:</strong> BITS Pilani, Goa</p>
-          <div class="grant-bottom">
-            <div>
-              <span class="grant-amount-label">Grant support</span>
-              <span class="grant-amount">₹8 lakh</span>
-            </div>
-            <span class="grant-kind">Research support</span>
-          </div>
-        </article>
+<div class="funding-label">
+RESEARCH FUNDING PORTFOLIO
+</div>
 
-      </div>
+<div class="funding-amount">
+₹4.87 Crore
+<span class="usd">(≈ $0.5 Mn)</span>
+</div>
 
-      <div class="grant-note">
-        <strong>Source note:</strong>
-        Project titles, funding agencies, amounts and PI/Co-PI designations
-        are transcribed from the Grants section of the CV dated
-        15 October 2026. No project dates or current-status labels have
-        been inferred.
-      </div>
+<div class="funding-description">
+Nearly ₹5 Crore in documented research grant support
+across water, energy and advanced engineering technologies.
+</div>
 
-      <div class="grant-outro">
-        <div>
-          <h2>Research with real-world purpose</h2>
-          <p>
-            WEN LAB brings together water, energy, membranes and intelligent
-            process technologies to develop solutions with practical relevance.
-          </p>
-        </div>
-        <span class="outro-mark">◌</span>
-      </div>
+</div>
 
-    </section>
-  </main>
+<!-- PORTFOLIO STATISTICS -->
 
-  <footer class="footer">
-    <div class="footer-top">
+<div class="portfolio-stats">
 
-      <div class="footer-brand">
-        <img src="assets/wen-lab-logo.webp" alt="">
-        <div>
-          <b>WEN LAB</b>
-          <p>Water–Energy–Food Nexus Lab<br>People · Technology · Solutions</p>
-        </div>
-      </div>
+<div class="stat-card">
+<strong>09</strong>
+<span>Grant Entries</span>
+</div>
 
-      <div>
-        <b>Explore</b>
-        <a href="research.html">Research</a>
-        <a href="projects.html">Projects</a>
-        <a href="opportunities.html">Opportunities</a>
-      </div>
+<div class="stat-card">
+<strong>07</strong>
+<span>Principal Investigator</span>
+</div>
 
-      <div>
-        <b>Location</b>
-        <p>BITS Pilani, K K Birla Goa Campus<br>Goa 403726, India</p>
-      </div>
+<div class="stat-card">
+<strong>01</strong>
+<span>Co-Principal Investigator</span>
+</div>
 
-    </div>
+<div class="stat-card">
+<strong>01</strong>
+<span>Institutional Grant</span>
+</div>
 
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus</span>
-      <span>Built for research, collaboration and impact.</span>
-    </div>
-  </footer>
+</div>
 
-  <script src="script.js"></script>
+<!-- CATEGORY 1 -->
+
+<div class="project-section">
+
+<p class="section-eyebrow">01 · WATER SECURITY</p>
+
+<h2>Water Security, Purification &amp; Reuse</h2>
+
+<p class="section-description">
+Developing accessible and decentralized solutions for drinking
+water, wastewater treatment, sanitation and water reuse, with
+particular relevance to rural and challenging geographies.
+</p>
+
+<div class="project-grid">
+
+<article class="project-card">
+
+<span class="project-role">Principal Investigator</span>
+
+<h3>
+8 KLD Solar Driven Smart ATM “Mitha Jal” for Coastal Regions
+and Challenging Geographies Like Sundarbans
+</h3>
+
+<p class="project-agency">
+<strong>Funding agency:</strong> Resilience Action
+</p>
+
+<div class="project-amount">
+<span>Grant support</span>
+<strong>₹64.22 lakh</strong>
+</div>
+
+</article>
+
+<article class="project-card">
+
+<span class="project-role">Principal Investigator</span>
+
+<h3>
+Designing, Testing, and Performance Evaluation of a Low-Cost
+Polymeric Membrane–Based Wastewater Treatment System
+</h3>
+
+<p class="project-agency">
+<strong>Funding agency:</strong> Water for People
+</p>
+
+<div class="project-amount">
+<span>Grant support</span>
+<strong>₹8 lakh</strong>
+</div>
+
+</article>
+
+<article class="project-card">
+
+<span class="project-role">Principal Investigator</span>
+
+<h3>Development of Device for Recycling of Blackwater</h3>
+
+<p class="project-agency">
+<strong>Funding agency:</strong> Water for People
+</p>
+
+<div class="project-amount">
+<span>Grant support</span>
+<strong>₹17.93 lakh</strong>
+</div>
+
+</article>
+
+<article class="project-card">
+
+<span class="project-role">Principal Investigator</span>
+
+<h3>
+Surface Water Purification for Handwash and Other Application
+for Rural India
+</h3>
+
+<p class="project-agency">
+<strong>Funding agency:</strong> DST – NIDHI PRAYAS
+</p>
+
+<div class="project-amount">
+<span>Grant support</span>
+<strong>₹10 lakh</strong>
+</div>
+
+</article>
+
+</div>
+</div>
+
+<!-- CATEGORY 2 -->
+
+<div class="project-section">
+
+<p class="section-eyebrow">02 · ADVANCED MEMBRANES</p>
+
+<h2>Advanced Membranes &amp; Treatment Technologies</h2>
+
+<p class="section-description">
+Research on membrane materials, membrane process engineering
+and computational tools for the development and application
+of advanced separation technologies.
+</p>
+
+<div class="project-grid">
+
+<article class="project-card">
+
+<span class="project-role">Principal Investigator</span>
+
+<h3>Development of Advanced Software for Membrane</h3>
+
+<p class="project-agency">
+<strong>Funding agency:</strong> Ion Exchange India Pvt. Ltd.
+</p>
+
+<div class="project-amount">
+<span>Grant support</span>
+<strong>₹7.2 lakh</strong>
+</div>
+
+</article>
+
+<article class="project-card">
+
+<span class="project-role copi">Co-Principal Investigator</span>
+
+<h3>
+Development of Photocatalyst Embedded Graphene Based
+Membranes for Treatment of Dye Containing Waste Water Under Sunlight
+</h3>
+
+<p class="project-agency">
+<strong>Funding agency:</strong>
+Aditya Birla Science and Technology Centre, Mumbai
+</p>
+
+<div class="project-amount">
+<span>Grant support</span>
+<strong>₹52 lakh</strong>
+</div>
+
+</article>
+
+</div>
+</div>
+
+<!-- CATEGORY 3 -->
+
+<div class="project-section">
+
+<p class="section-eyebrow">03 · ENERGY &amp; RESOURCE RECOVERY</p>
+
+<h2>Sustainable Energy &amp; Resource Recovery</h2>
+
+<p class="section-description">
+Investigating energy technologies and membrane-based
+thermodynamic processes for energy generation and improved
+resource efficiency.
+</p>
+
+<div class="project-grid">
+
+<article class="project-card">
+
+<span class="project-role">Principal Investigator</span>
+
+<h3>Development of Next Generation Energy Technologies</h3>
+
+<p class="project-agency">
+<strong>Funding agency:</strong> Next-ChemX
+</p>
+
+<div class="project-amount">
+<span>Grant support</span>
+<strong>₹2.83 crore</strong>
+</div>
+
+</article>
+
+<article class="project-card">
+
+<span class="project-role">Principal Investigator</span>
+
+<h3>
+Studies on Hybrid Pressure Retarded Osmosis (PRO)-Reverse
+Osmosis (RO) System for Energy Generation Utilizing
+Hypersaline RO Reject Stream
+</h3>
+
+<p class="project-agency">
+<strong>Funding agency:</strong> DST – SERB
+</p>
+
+<div class="project-amount">
+<span>Grant support</span>
+<strong>₹36.30 lakh</strong>
+</div>
+
+</article>
+
+</div>
+</div>
+
+<!-- CATEGORY 4 -->
+
+<div class="project-section">
+
+<p class="section-eyebrow">04 · INSTITUTIONAL SUPPORT</p>
+
+<h2>Institutional Research Support</h2>
+
+<div class="project-grid">
+
+<article class="project-card">
+
+<span class="project-role institutional">Institutional Grant</span>
+
+<h3>Additional Research Grant</h3>
+
+<p class="project-agency">
+<strong>Funding institution:</strong> BITS Pilani, Goa
+</p>
+
+<div class="project-amount">
+<span>Grant support</span>
+<strong>₹8 lakh</strong>
+</div>
+
+</article>
+
+</div>
+</div>
+
+<!-- SOURCE NOTE -->
+
+<div class="project-note">
+
+<strong>Funding and attribution:</strong>
+
+The project titles, funding agencies, amounts and investigator
+designations presented here are based on the Grants section of
+the CV dated 15 October 2026. Project dates and completion
+statuses have not been inferred.
+
+</div>
+
+<!-- CLOSING -->
+
+<div class="project-closing">
+
+<h2>Research with real-world purpose</h2>
+
+<p>
+At WEN LAB, we seek to bridge fundamental science and
+engineering practice. Our work focuses on translating research
+insights into technologies that contribute to sustainable
+water management, energy efficiency and resource recovery.
+</p>
+
+</div>
+
+</section>
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="footer-top">
+
+<div class="footer-brand">
+
+<img src="assets/wen-lab-logo.webp" alt="WEN LAB">
+
+<div>
+<b>WEN LAB</b>
+<p>
+Water–Energy–Food Nexus Lab<br>
+People · Technology · Solutions
+</p>
+</div>
+
+</div>
+
+<div>
+<b>Explore</b>
+<a href="research.html">Research</a>
+<a href="projects.html">Projects</a>
+<a href="opportunities.html">Opportunities</a>
+</div>
+
+<div>
+<b>Location</b>
+<p>
+BITS Pilani, K K Birla Goa Campus<br>
+Goa 403726, India
+</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>
+© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus
+</span>
+
+<span>Built for research, collaboration and impact.</span>
+
+</div>
+
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
