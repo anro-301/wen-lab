@@ -1,1 +1,703 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Water–Energy–Food Nexus Lab at BITS Pilani, Goa Campus. Research in membrane technology, sustainable water and energy systems, bioprocesses, AI and digital twins."><meta name="theme-color" content="#073b63"><title>About Us | WEN LAB</title><link rel="icon" href="assets/wen-lab-logo.webp"><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><img src="assets/wen-lab-logo.webp" alt="WEN LAB logo"><span><b>WEN LAB</b><small>Water–Energy–Food Nexus Lab</small></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="facilities.html">Technologies</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="opportunities.html">Opportunities</a><a href="contact.html">Contact</a></nav></header><main id="main"><section class="page-hero"><p class="eyebrow">WHO WE ARE</p><h1>About WEN LAB</h1><p class="lead">A chemical engineering research group working across the water–energy–food nexus.</p></section><section class="section prose-grid"><div><h2>Our vision</h2></div><div><p class="large-copy">To develop science-led, engineering-driven and deployable solutions that improve the sustainability, resilience and efficiency of interconnected water, energy and food systems.</p><p>WEN LAB works across disciplines and scales—from materials and thermodynamics to process systems, digital technologies and translational research. We value rigorous fundamentals, measurable impact and collaboration with academic, industrial and societal partners.</p></div></section><section class="section tint"><div class="section-head"><div><p class="eyebrow">OUR APPROACH</p><h2>How we work</h2></div></div><div class="cards three"><article class="card"><h3>Fundamental understanding</h3><p>Transport phenomena, thermodynamics, membrane science and process engineering.</p></article><article class="card"><h3>Integrated engineering</h3><p>Combining materials, reactors, sensors, modelling and process intensification.</p></article><article class="card"><h3>Translation & impact</h3><p>Prototyping, field validation, industry engagement and technology development.</p></article></div></section><section class="section profile"><img src="assets/wen-lab-logo.webp" alt="WEN LAB logo"><div><p class="eyebrow">FACULTY LEAD</p><h2>Prof. Anirban Roy</h2><p class="role">Associate Professor · Department of Chemical Engineering</p><p>Birla Institute of Technology and Science (BITS) Pilani, K K Birla Goa Campus, India.</p><p>Research interests include the water–energy–food nexus, membrane technology, thermodynamics and translational research.</p></div></section></main><footer class="footer"><div class="footer-top"><div class="footer-brand"><img src="assets/wen-lab-logo.webp" alt=""><div><b>WEN LAB</b><p>Water–Energy–Food Nexus Lab<br>People · Technology · Solutions</p></div></div><div><b>Explore</b><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="opportunities.html">Opportunities</a></div><div><b>Location</b><p>BITS Pilani, K K Birla Goa Campus<br>Goa 403726, India</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus</span><span>Built for research, collaboration and impact.</span></div></footer><script src="script.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Water–Energy–Food Nexus Lab at BITS Pilani, Goa Campus. Research in membrane technology, sustainable water and energy systems, bioprocesses, AI and digital twins.">
+<meta name="theme-color" content="#073b63">
+<title>About Us | WEN LAB</title>
+<link rel="icon" href="assets/wen-lab-logo.webp">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+/* About page: two main sections */
+.about-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 38px 0;
+}
+
+.about-choice {
+  display: block;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.about-choice:hover {
+  transform: translateY(-4px);
+  border-color: var(--green);
+}
+
+.about-choice .number {
+  color: var(--green);
+  font-weight: 800;
+  font-size: .8rem;
+  letter-spacing: .12em;
+}
+
+.about-choice h2 {
+  color: var(--navy);
+  margin: 12px 0;
+}
+
+.about-choice p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.about-choice .explore {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--blue);
+  font-weight: 750;
+}
+
+/* Detailed sections */
+.about-detail {
+  scroll-margin-top: 100px;
+  padding-top: 35px;
+}
+
+.about-detail + .about-detail {
+  margin-top: 45px;
+  border-top: 1px solid var(--line);
+}
+
+.pi-intro {
+  margin-bottom: 30px;
+}
+
+.experience-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 20px;
+}
+
+.experience-tab {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.experience-tab:hover {
+  border-color: var(--green);
+}
+
+.experience-tab[aria-selected="true"] {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.experience-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 4vw, 34px);
+  box-shadow: var(--shadow);
+}
+
+.experience-panel[hidden] {
+  display: none;
+}
+
+.experience-company + .experience-company {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 28px;
+}
+
+.experience-company h3 {
+  color: var(--navy);
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.experience-role {
+  color: var(--blue);
+  font-weight: 750;
+  margin: 0;
+}
+
+.experience-location {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 12px;
+  background: #edf6f6;
+  border-radius: 30px;
+  color: #416174;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.experience-subhead {
+  color: var(--green);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin: 20px 0 12px;
+}
+
+.experience-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 13px;
+}
+
+.experience-list li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.experience-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .75em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.experience-list strong {
+  color: var(--ink);
+}
+
+.experience-impact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 13px 17px;
+  background: #f1f8ed;
+  border: 1px solid #dcebd4;
+  border-radius: 12px;
+}
+
+.experience-impact strong {
+  color: var(--green);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.experience-impact span {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+@media(max-width:700px) {
+  .about-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-tabs {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .experience-tab {
+    text-align: left;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+<a class="brand" href="index.html">
+<img src="assets/wen-lab-logo.webp" alt="WEN LAB logo">
+<span>
+<b>WEN LAB</b>
+<small>Water–Energy–Food Nexus Lab</small>
+</span>
+</a>
+
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+<nav class="nav">
+<a href="index.html">Home</a>
+<a href="about.html" aria-current="page">About</a>
+<a href="research.html">Research</a>
+<a href="projects.html">Projects</a>
+<a href="facilities.html">Technologies</a>
+<a href="people.html">People</a>
+<a href="publications.html">Publications</a>
+<a href="opportunities.html">Opportunities</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<main id="main">
+
+<section class="page-hero">
+<p class="eyebrow">WHO WE ARE</p>
+<h1>About</h1>
+<p class="lead">Discover WEN LAB and the people, research and industry experience driving its work.</p>
+</section>
+
+<!-- TWO MAIN ABOUT BLOCKS -->
+
+<section class="section">
+
+<div class="about-choices">
+
+<a href="#about-wen" class="about-choice">
+<span class="number">01 / THE LABORATORY</span>
+<h2>About WEN LAB</h2>
+<p>Our vision, research philosophy, interdisciplinary approach and commitment to sustainable technology development across the Water–Energy–Food Nexus.</p>
+<span class="explore">Explore WEN LAB →</span>
+</a>
+
+<a href="#about-pi" class="about-choice">
+<span class="number">02 / THE FACULTY LEAD</span>
+<h2>About the PI – Prof. Anirban Roy</h2>
+<p>Academic profile, research interests, industrial experience, technology leadership, entrepreneurship and translational research.</p>
+<span class="explore">Explore PI Profile →</span>
+</a>
+
+</div>
+
+</section>
+
+<!-- BLOCK 1: ABOUT WEN LAB -->
+
+<section class="section tint about-detail" id="about-wen">
+
+<div class="section-head">
+<div>
+<p class="eyebrow">01 / THE LABORATORY</p>
+<h2>About WEN LAB</h2>
+</div>
+</div>
+
+<section class="prose-grid">
+<div>
+<h2>Our vision</h2>
+</div>
+
+<div>
+<p class="large-copy">
+To develop science-led, engineering-driven and deployable solutions that improve the sustainability, resilience and efficiency of interconnected water, energy and food systems.
+</p>
+
+<p>
+WEN LAB works across disciplines and scales—from materials and thermodynamics to process systems, digital technologies and translational research. We value rigorous fundamentals, measurable impact and collaboration with academic, industrial and societal partners.
+</p>
+</div>
+</section>
+
+<div class="section-head">
+<div>
+<p class="eyebrow">OUR APPROACH</p>
+<h2>How we work</h2>
+</div>
+</div>
+
+<div class="cards three">
+
+<article class="card">
+<h3>Fundamental Understanding</h3>
+<p>Transport phenomena, thermodynamics, membrane science and process engineering.</p>
+</article>
+
+<article class="card">
+<h3>Integrated Engineering</h3>
+<p>Combining materials, reactors, sensors, modelling and process intensification.</p>
+</article>
+
+<article class="card">
+<h3>Translation &amp; Impact</h3>
+<p>Prototyping, field validation, industry engagement and technology development.</p>
+</article>
+
+</div>
+
+</section>
+
+<!-- BLOCK 2: ABOUT THE PI -->
+
+<section class="section about-detail" id="about-pi">
+
+<div class="section-head">
+<div>
+<p class="eyebrow">02 / THE FACULTY LEAD</p>
+<h2>About the PI – Prof. Anirban Roy</h2>
+</div>
+</div>
+
+<div class="profile pi-intro">
+
+<img src="assets/wen-lab-logo.webp" alt="WEN LAB logo">
+
+<div>
+<p class="eyebrow">FACULTY LEAD</p>
+
+<h2>Prof. Anirban Roy</h2>
+
+<p class="role">Associate Professor · Department of Chemical Engineering</p>
+
+<p>
+Birla Institute of Technology and Science (BITS) Pilani, K K Birla Goa Campus, India.
+</p>
+
+<p>
+Research interests include the Water–Energy–Food Nexus, membrane technology, thermodynamics and translational research.
+</p>
+
+</div>
+</div>
+
+<!-- THREE PROFESSIONAL EXPERIENCE TABS -->
+
+<div class="section-head">
+<div>
+<p class="eyebrow">PROFESSIONAL JOURNEY</p>
+<h2>Industry Experience &amp; Entrepreneurship</h2>
+</div>
+</div>
+
+<div class="experience-tabs" role="tablist" aria-label="Professional experience">
+
+<button class="experience-tab"
+id="tab-industry"
+type="button"
+role="tab"
+aria-selected="true"
+aria-controls="panel-industry"
+tabindex="0">
+Industry Experience
+</button>
+
+<button class="experience-tab"
+id="tab-led"
+type="button"
+role="tab"
+aria-selected="false"
+aria-controls="panel-led"
+tabindex="-1">
+Companies Led
+</button>
+
+<button class="experience-tab"
+id="tab-founded"
+type="button"
+role="tab"
+aria-selected="false"
+aria-controls="panel-founded"
+tabindex="-1">
+Companies Founded
+</button>
+
+</div>
+
+<!-- INDUSTRY EXPERIENCE -->
+
+<section class="experience-panel"
+id="panel-industry"
+role="tabpanel"
+aria-labelledby="tab-industry">
+
+<article class="experience-company">
+
+<h3>M.N. Dastur &amp; Co. Pvt. Ltd.</h3>
+<p class="experience-role">Engineer</p>
+<span class="experience-location">Kolkata, India</span>
+
+<p class="experience-subhead">Key Projects &amp; Responsibilities</p>
+
+<ul class="experience-list">
+
+<li>
+<strong>Tata Steel KPO – Package Owner:</strong>
+Coke Oven Gas Desulphurization Unit, Hydrogen Pressure Swing Adsorption Unit and Nitrogen Purification Unit.
+</li>
+
+<li>
+<strong>Vizag Steel Light and Medium Merchant Mill Refurbishment Project:</strong>
+Proposal formulation.
+</li>
+
+<li>
+<strong>Thangarabalu Small Hydel Power Project:</strong>
+Proposal formulation.
+</li>
+
+</ul>
+
+</article>
+
+<article class="experience-company">
+
+<h3>GE Appliances</h3>
+<p class="experience-role">Senior Engineer &amp; Team Lead, Advanced Filtration</p>
+<span class="experience-location">Hyderabad, India</span>
+
+<p class="experience-subhead">Key Projects &amp; Responsibilities</p>
+
+<ul class="experience-list">
+
+<li>
+<strong>Steviol Glycoside Filtration and Dispensing Unit:</strong>
+Development for the New Model Year Refrigeration Program.
+</li>
+
+<li>
+<strong>Chlorine Removal Filters:</strong>
+Development of filters for shower filtration.
+</li>
+
+<li>
+<strong>Membrane Filtration:</strong>
+Development of membrane filtration for domestic filtration.
+</li>
+
+</ul>
+
+</article>
+
+</section>
+
+<!-- COMPANIES LED -->
+
+<section class="experience-panel"
+id="panel-led"
+role="tabpanel"
+aria-labelledby="tab-led"
+hidden>
+
+<article class="experience-company">
+
+<h3>Biomimicry Technologies Pvt. Ltd.</h3>
+
+<p class="experience-role">CEO &amp; Director</p>
+
+<span class="experience-location">New Delhi, India</span>
+
+<p class="experience-subhead">
+Product Development, Market Development &amp; Business Leadership
+</p>
+
+<ul class="experience-list">
+
+<li>
+<strong>Product Development:</strong>
+Development of solar-powered, portable, membrane-based sewage treatment plants with capacities of 10 KLD, 20 KLD and 80 KLD.
+</li>
+
+<li>
+<strong>Market Development and Deployment:</strong>
+Deployed 16 such units across Gujarat, Rajasthan, Uttarakhand and Delhi.
+</li>
+
+<li>
+<strong>Team Building and Capacity Development:</strong>
+Team building and capacity development.
+</li>
+
+<li>
+<strong>Business Model and Financial Model Development:</strong>
+Development for B2G and B2B segments.
+</li>
+
+</ul>
+
+<div class="experience-impact">
+<strong>16</strong>
+<span>Treatment units deployed across four states/regions</span>
+</div>
+
+</article>
+
+</section>
+
+<!-- COMPANIES FOUNDED -->
+
+<section class="experience-panel"
+id="panel-founded"
+role="tabpanel"
+aria-labelledby="tab-founded"
+hidden>
+
+<article class="experience-company">
+
+<h3>Trumed Medical Devices Pvt. Ltd.</h3>
+
+<p class="experience-role">Director</p>
+
+<span class="experience-location">India</span>
+
+<p class="experience-subhead">
+Biomedical Innovation, R&amp;D &amp; Product Development
+</p>
+
+<ul class="experience-list">
+
+<li>
+<strong>Development of New Biomedical Devices:</strong>
+Development of new biomedical devices for the Indian market.
+</li>
+
+<li>
+<strong>R&amp;D on Materials:</strong>
+Research and development on materials.
+</li>
+
+<li>
+<strong>Cardioplegia:</strong>
+Computational studies and engineering design for cardioplegia.
+</li>
+
+<li>
+<strong>Hemoconcentrators:</strong>
+Hollow-fiber development for hemoconcentrators.
+</li>
+
+</ul>
+
+</article>
+
+</section>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+<div class="footer-top">
+
+<div class="footer-brand">
+<img src="assets/wen-lab-logo.webp" alt="">
+<div>
+<b>WEN LAB</b>
+<p>Water–Energy–Food Nexus Lab<br>People · Technology · Solutions</p>
+</div>
+</div>
+
+<div>
+<b>Explore</b>
+<a href="research.html">Research</a>
+<a href="projects.html">Projects</a>
+<a href="opportunities.html">Opportunities</a>
+</div>
+
+<div>
+<b>Location</b>
+<p>BITS Pilani, K K Birla Goa Campus<br>Goa 403726, India</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<span>© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus</span>
+<span>Built for research, collaboration and impact.</span>
+</div>
+
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+/* Interactive PI professional experience tabs */
+
+(() => {
+
+const tabs = Array.from(
+document.querySelectorAll('.experience-tab')
+);
+
+const panels = tabs.map(tab =>
+document.getElementById(
+tab.getAttribute('aria-controls')
+)
+);
+
+function activate(index, moveFocus = false) {
+
+tabs.forEach((tab, i) => {
+
+const active = i === index;
+
+tab.setAttribute(
+'aria-selected',
+String(active)
+);
+
+tab.tabIndex = active ? 0 : -1;
+
+panels[i].hidden = !active;
+
+});
+
+if (moveFocus) {
+tabs[index].focus();
+}
+
+}
+
+tabs.forEach((tab, index) => {
+
+tab.addEventListener('click', () => {
+activate(index);
+});
+
+tab.addEventListener('keydown', event => {
+
+let next = index;
+
+if (event.key === 'ArrowRight') {
+next = (index + 1) % tabs.length;
+}
+
+else if (event.key === 'ArrowLeft') {
+next = (index - 1 + tabs.length) % tabs.length;
+}
+
+else if (event.key === 'Home') {
+next = 0;
+}
+
+else if (event.key === 'End') {
+next = tabs.length - 1;
+}
+
+else {
+return;
+}
+
+event.preventDefault();
+
+activate(next, true);
+
+});
+
+});
+
+})();
+</script>
+
+</body>
+</html>
