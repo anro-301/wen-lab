@@ -1,1 +1,371 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Water–Energy–Food Nexus Lab at BITS Pilani, Goa Campus. Research in membrane technology, sustainable water and energy systems, bioprocesses, AI and digital twins."><meta name="theme-color" content="#073b63"><title>People | WEN LAB</title><link rel="icon" href="assets/wen-lab-logo.webp"><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><img src="assets/wen-lab-logo.webp" alt="WEN LAB logo"><span><b>WEN LAB</b><small>Water–Energy–Food Nexus Lab</small></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="facilities.html">Technologies</a><a href="people.html" aria-current="page">People</a><a href="publications.html">Publications</a><a href="opportunities.html">Opportunities</a><a href="contact.html">Contact</a></nav></header><main id="main"><section class="page-hero"><p class="eyebrow">THE PEOPLE BEHIND THE RESEARCH</p><h1>People</h1><p class="lead">Research is a collaborative effort—across disciplines, institutions and industry.</p></section><section class="section"><div class="people-grid"><article class="person"><div class="avatar">AR</div><div><p class="eyebrow">FACULTY LEAD</p><h2>Prof. Anirban Roy</h2><p>Associate Professor, Department of Chemical Engineering, BITS Pilani, K K Birla Goa Campus.</p><p class="muted">Research: Water–Energy–Food Nexus · Membrane Technology · Thermodynamics · Translational Research</p></div></article></div><div class="notice space-top"><b>Growing team:</b> Research scholars, project staff, students, alumni and collaborators will be featured here as names, roles and approved photographs are provided.</div></section></main><footer class="footer"><div class="footer-top"><div class="footer-brand"><img src="assets/wen-lab-logo.webp" alt=""><div><b>WEN LAB</b><p>Water–Energy–Food Nexus Lab<br>People · Technology · Solutions</p></div></div><div><b>Explore</b><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="opportunities.html">Opportunities</a></div><div><b>Location</b><p>BITS Pilani, K K Birla Goa Campus<br>Goa 403726, India</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus</span><span>Built for research, collaboration and impact.</span></div></footer><script src="script.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="People of the Water–Energy–Food Nexus Lab, BITS Pilani Goa Campus.">
+  <title>People | WEN LAB</title>
+  <link rel="icon" href="assets/wen-lab-logo.webp">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .people-intro {
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .people-section-heading {
+      margin-bottom: 28px;
+    }
+
+    .people-section-heading h2 {
+      color: #073b63;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+
+    .pi-profile {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.8fr);
+      gap: 38px;
+      align-items: start;
+      background: #fff;
+      border: 1px solid #e1eaf0;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(7, 59, 99, 0.06);
+    }
+
+    .pi-photo-wrap {
+      text-align: center;
+    }
+
+    .pi-photo {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 14px;
+      background: #edf3f7;
+      border: 1px solid #dce6ed;
+    }
+
+    .pi-photo-caption {
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .pi-content .eyebrow {
+      color: #bd7b24;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .pi-content h2 {
+      color: #073b63;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin: 8px 0;
+    }
+
+    .pi-designation {
+      color: #526779;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .pi-bio p {
+      color: #465969;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .pi-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .pi-highlight {
+      background: #f1f6f9;
+      border-radius: 12px;
+      padding: 15px 12px;
+      text-align: center;
+    }
+
+    .pi-highlight strong {
+      display: block;
+      color: #073b63;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .pi-highlight span {
+      display: block;
+      color: #607486;
+      font-size: 0.8rem;
+    }
+
+    .pi-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .pi-links a {
+      display: inline-block;
+      text-decoration: none;
+      border: 1px solid #cbdce7;
+      border-radius: 30px;
+      padding: 9px 16px;
+      color: #073b63;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .pi-links a:hover {
+      background: #073b63;
+      color: white;
+    }
+
+    .people-empty-section {
+      min-height: 45px;
+    }
+
+    @media (max-width: 800px) {
+      .pi-profile {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+
+      .pi-photo {
+        max-width: 250px;
+      }
+
+      .pi-highlights {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .pi-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .pi-profile {
+        padding: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="assets/wen-lab-logo.webp" alt="WEN LAB logo">
+    <span>
+      <b>WEN LAB</b>
+      <small>Water–Energy–Food Nexus Lab</small>
+    </span>
+  </a>
+
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="research.html">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="facilities.html">Technologies</a>
+    <a href="people.html" aria-current="page">People</a>
+    <a href="publications.html">Publications</a>
+    <a href="opportunities.html">Opportunities</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="people-intro">
+      <p class="eyebrow">THE PEOPLE BEHIND THE RESEARCH</p>
+      <h1>Our People</h1>
+      <p class="lead">
+        A multidisciplinary team working at the intersection of water,
+        energy, materials, biotechnology and sustainable engineering.
+      </p>
+    </div>
+  </section>
+
+  <!-- PRINCIPAL INVESTIGATOR -->
+  <section class="section">
+    <div class="people-section-heading">
+      <h2>Principal Investigator</h2>
+    </div>
+
+    <article class="pi-profile">
+
+      <div class="pi-photo-wrap">
+        <img
+          class="pi-photo"
+          src="assets/anirban-roy.webp"
+          alt="Prof. Anirban Roy, Principal Investigator, WEN LAB"
+        >
+        <p class="pi-photo-caption">Principal Investigator, WEN LAB</p>
+      </div>
+
+      <div class="pi-content">
+        <p class="eyebrow">PRINCIPAL INVESTIGATOR</p>
+        <h2>Prof. Anirban Roy</h2>
+
+        <p class="pi-designation">
+          Associate Professor<br>
+          Department of Chemical Engineering<br>
+          BITS Pilani, K K Birla Goa Campus
+        </p>
+
+        <div class="pi-bio">
+          <p>
+            Prof. Anirban Roy is a chemical engineer, academician and
+            technology innovator whose work spans water treatment,
+            aeration systems, advanced separation technologies and
+            the development of engineering solutions for real-world
+            deployment. His work brings together fundamental research,
+            industrial experience, entrepreneurship and translational
+            technology development.
+          </p>
+
+          <p>
+            Before his academic career, Prof. Roy worked in the iron
+            and steel sector as an Engineer with M. N. Dastur & Co.
+            Pvt. Ltd. He subsequently worked with GE Appliances as
+            a Senior Engineer and Team Lead in Advanced Filtration
+            Technologies, where he filed three patents and contributed
+            to the development of a New Model Year Program.
+          </p>
+
+          <p>
+            Prof. Roy has published over 60 journal articles and book
+            chapters, authored a book on Hemodialysis Membranes,
+            edited two books and filed 18 patents, of which 10 have
+            been granted. His work on hemodialysis membranes has
+            received three national recognitions, including the
+            DST–Lockheed Martin Gold Medal for a Top 10 Innovation,
+            the National Award for Innovation in Petroleum and
+            Petrochemicals, and the INAE Award for Outstanding
+            PhD Thesis.
+          </p>
+
+          <p>
+            Beyond academia, Prof. Roy is actively involved in
+            technology translation, startup mentoring and industry
+            consulting. He has led startup initiatives and serves
+            as a Director of
+            <a href="http://www.trumedsolutions.com/" target="_blank" rel="noopener noreferrer">
+              Trumed Medical Devices Pvt. Ltd.
+            </a>
+            He also participates as an expert in national-level
+            engagements and has contributed to policy formulation
+            for the State of Goa under the Viksit Goa 2037 initiative.
+          </p>
+
+          <p>
+            His broader interests lie in bridging scientific research
+            with deployable technologies, mentoring entrepreneurs
+            and developing sustainable solutions with measurable
+            societal and industrial impact.
+          </p>
+        </div>
+
+        <div class="pi-highlights">
+          <div class="pi-highlight">
+            <strong>60+</strong>
+            <span>Publications and book chapters</span>
+          </div>
+          <div class="pi-highlight">
+            <strong>18</strong>
+            <span>Patents filed</span>
+          </div>
+          <div class="pi-highlight">
+            <strong>10</strong>
+            <span>Patents granted</span>
+          </div>
+        </div>
+
+        <div class="pi-links">
+          <a href="http://www.trumedsolutions.com/" target="_blank" rel="noopener noreferrer">
+            Trumed Medical Devices
+          </a>
+          <a href="contact.html">Contact the Lab</a>
+        </div>
+      </div>
+
+    </article>
+  </section>
+
+  <!-- CURRENT MEMBERS -->
+  <section class="section">
+    <div class="people-section-heading">
+      <h2>Current Members</h2>
+    </div>
+    <div class="people-empty-section"></div>
+  </section>
+
+  <!-- ALUMNI -->
+  <section class="section">
+    <div class="people-section-heading">
+      <h2>Alumni</h2>
+    </div>
+    <div class="people-empty-section"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+
+    <div class="footer-brand">
+      <img src="assets/wen-lab-logo.webp" alt="">
+      <div>
+        <b>WEN LAB</b>
+        <p>
+          Water–Energy–Food Nexus Lab<br>
+          People · Technology · Solutions
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <b>Explore</b>
+      <a href="research.html">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="opportunities.html">Opportunities</a>
+    </div>
+
+    <div>
+      <b>Location</b>
+      <p>
+        BITS Pilani, K K Birla Goa Campus<br>
+        Goa 403726, India
+      </p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus</span>
+    <span>Built for research, collaboration and impact.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
