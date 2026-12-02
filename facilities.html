@@ -1,1 +1,312 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Water–Energy–Food Nexus Lab at BITS Pilani, Goa Campus. Research in membrane technology, sustainable water and energy systems, bioprocesses, AI and digital twins."><meta name="theme-color" content="#073b63"><title>Technologies & Facilities | WEN LAB</title><link rel="icon" href="assets/wen-lab-logo.webp"><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><img src="assets/wen-lab-logo.webp" alt="WEN LAB logo"><span><b>WEN LAB</b><small>Water–Energy–Food Nexus Lab</small></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="facilities.html" aria-current="page">Technologies</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="opportunities.html">Opportunities</a><a href="contact.html">Contact</a></nav></header><main id="main"><section class="page-hero"><p class="eyebrow">TOOLS FOR DISCOVERY</p><h1>Technologies & facilities</h1><p class="lead">Experimental platforms, engineering tools and computational capabilities supporting our research.</p></section><section class="section"><div class="cards two"><article class="card"><h3>Membrane platforms</h3><p>Polymeric and ceramic membrane systems, microfiltration and ultrafiltration concepts, hollow-fibre configurations and membrane bioreactor development.</p></article><article class="card"><h3>Photobioreactor systems</h3><p>Algal cultivation and photobioreactor development, including sensor-enabled monitoring of key process variables.</p></article><article class="card"><h3>Digital twin & computation</h3><p>Data acquisition, modelling, physics-based simulation, edge–cloud concepts and AI/ML-enabled analysis.</p></article><article class="card"><h3>Process engineering & prototyping</h3><p>Agitated vessels, mixing studies, 3D-printed components, transport measurements and process optimization.</p></article></div><div class="notice space-top">Specific equipment inventories, instrument models, photographs and facility access procedures can be added after confirmation.</div></section></main><footer class="footer"><div class="footer-top"><div class="footer-brand"><img src="assets/wen-lab-logo.webp" alt=""><div><b>WEN LAB</b><p>Water–Energy–Food Nexus Lab<br>People · Technology · Solutions</p></div></div><div><b>Explore</b><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="opportunities.html">Opportunities</a></div><div><b>Location</b><p>BITS Pilani, K K Birla Goa Campus<br>Goa 403726, India</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus</span><span>Built for research, collaboration and impact.</span></div></footer><script src="script.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Technologies and engineering demonstrations developed by the Water–Energy–Food Nexus Lab, BITS Pilani Goa Campus.">
+  <title>Technologies | WEN LAB</title>
+  <link rel="icon" href="assets/wen-lab-logo.webp">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .technology-intro {
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .technology-section-heading {
+      margin-bottom: 30px;
+    }
+
+    .technology-section-heading h2 {
+      color: #073b63;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      margin-bottom: 10px;
+    }
+
+    .technology-section-heading p {
+      color: #64748b;
+      max-width: 750px;
+      line-height: 1.7;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .video-card {
+      min-width: 0;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e1eaf0;
+      border-radius: 14px;
+      box-shadow: 0 7px 22px rgba(7, 59, 99, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(7, 59, 99, 0.11);
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #eaf0f4;
+      overflow: hidden;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-details {
+      padding: 17px;
+    }
+
+    .video-category {
+      display: inline-block;
+      color: #a66b20;
+      background: #fbf4e8;
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .video-details h3 {
+      color: #073b63;
+      font-size: 1.02rem;
+      line-height: 1.4;
+      margin: 0 0 9px;
+    }
+
+    .video-details p {
+      color: #64748b;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .technology-note {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 1050px) {
+      .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="assets/wen-lab-logo.webp" alt="WEN LAB logo">
+    <span>
+      <b>WEN LAB</b>
+      <small>Water–Energy–Food Nexus Lab</small>
+    </span>
+  </a>
+
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="research.html">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="facilities.html" aria-current="page">Technologies</a>
+    <a href="people.html">People</a>
+    <a href="publications.html">Publications</a>
+    <a href="opportunities.html">Opportunities</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="technology-intro">
+      <p class="eyebrow">FROM RESEARCH TO REAL-WORLD APPLICATION</p>
+      <h1>Technologies</h1>
+      <p class="lead">
+        Engineering systems, experimental platforms and technology
+        demonstrations emerging from the Water–Energy–Food Nexus Lab.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+
+    <div class="technology-section-heading">
+      <h2>Technology Demonstrations</h2>
+      <p>
+        Explore selected technology demonstrations from our work in
+        advanced membranes, biological treatment systems, water
+        recycling and intelligent reactor design.
+      </p>
+    </div>
+
+    <div class="video-grid">
+
+      <!-- VIDEO 1: SMART ALGAL PHOTOBIOREACTOR -->
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/hUF_44hUF7U"
+            title="Smart Algal Photobioreactor"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-details">
+          <span class="video-category">Algal Bioprocesses</span>
+          <h3>Smart Algal Photobioreactor</h3>
+          <p>
+            A technology demonstration of the smart algal
+            photobioreactor platform.
+          </p>
+        </div>
+      </article>
+
+      <!-- VIDEO 2: MEMBRANE TECHNOLOGY -->
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/9oP451ImkBI"
+            title="Membrane Technologies"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-details">
+          <span class="video-category">Advanced Membranes</span>
+          <h3>Membrane Technologies</h3>
+          <p>
+            A demonstration from our work on membrane-based
+            separation and treatment technologies.
+          </p>
+        </div>
+      </article>
+
+      <!-- VIDEO 3: GREYWATER RECYCLING -->
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/2MhnveNxZUc"
+            title="Greywater Recycling"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-details">
+          <span class="video-category">Water Treatment</span>
+          <h3>Greywater Recycling</h3>
+          <p>
+            A technology demonstration focused on greywater
+            recycling and water reuse.
+          </p>
+        </div>
+      </article>
+
+      <!-- VIDEO 4: AI AND VISION BASED REACTOR DESIGN -->
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/_FHfrc5Yw4Q"
+            title="AI and Vision-Based Reactor Design"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-details">
+          <span class="video-category">AI & Digital Technologies</span>
+          <h3>AI & Vision-Based Reactor Design</h3>
+          <p>
+            A short demonstration of AI and computer vision
+            applications in reactor design.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="technology-note">
+      More technology demonstrations and research prototypes
+      will be added as the lab's work progresses.
+    </p>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+
+    <div class="footer-brand">
+      <img src="assets/wen-lab-logo.webp" alt="">
+      <div>
+        <b>WEN LAB</b>
+        <p>
+          Water–Energy–Food Nexus Lab<br>
+          People · Technology · Solutions
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <b>Explore</b>
+      <a href="research.html">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="people.html">People</a>
+    </div>
+
+    <div>
+      <b>Location</b>
+      <p>
+        BITS Pilani, K K Birla Goa Campus<br>
+        Goa 403726, India
+      </p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus</span>
+    <span>Built for research, collaboration and impact.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
