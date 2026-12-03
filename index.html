@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="styles.css">
 
 <style>
+
 /* =====================================================
    HOMEPAGE DESIGN – COMPACT AND REFINED
    ===================================================== */
@@ -113,7 +114,7 @@
   color: white;
 }
 
-/* Hero logo on the right */
+/* HERO LOGO */
 
 .home-hero-logo {
   display: flex;
@@ -123,7 +124,7 @@
 
 .home-hero-logo img {
   display: block;
-  width: min(100%, 275px);
+  width: min(100%,275px);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 10px 20px rgba(0,0,0,.16));
@@ -165,11 +166,6 @@
 .home-intro .large-copy {
   font-size: 1.12rem;
   line-height: 1.65;
-}
-
-.home-intro a {
-  display: inline-block;
-  margin-top: 3px;
 }
 
 /* =====================================================
@@ -315,12 +311,56 @@
 }
 
 /* =====================================================
-   VISITOR STATISTICS
+   CALL-TO-ACTION BUTTONS
+   ===================================================== */
+
+.home-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.home-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 17px;
+  border-radius: 6px;
+  background: var(--wen-blue);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: .88rem;
+  font-weight: 700;
+  border: 1px solid var(--wen-blue);
+  transition: all .2s ease;
+}
+
+.home-action-link::after {
+  content: "→";
+  font-size: 1rem;
+  transition: transform .2s ease;
+}
+
+.home-action-link:hover {
+  background: var(--wen-green);
+  border-color: var(--wen-green);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.home-action-link:hover::after {
+  transform: translateX(3px);
+}
+
+/* =====================================================
+   VISITOR STATISTICS AND GLOBAL REACH
    ===================================================== */
 
 .visitor-statistics {
   padding: 42px 20px;
-  background: #f5f8fa;
+  background: #f2f8fa;
   text-align: center;
 }
 
@@ -349,9 +389,56 @@
   margin: 0;
 }
 
+/* COUNTER AND FLAGS GRID */
+
+.visitor-dashboard {
+  max-width: 850px;
+  margin: 22px auto;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 15px;
+  align-items: stretch;
+}
+
+.visitor-widget {
+  background: #fff;
+  border: 1px solid #e0e9ed;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(7,59,99,.045);
+}
+
+.visitor-widget h3 {
+  color: var(--wen-blue);
+  font-size: 1rem;
+  margin: 0 0 13px;
+}
+
+.visitor-counter img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: auto;
+}
+
+.visitor-flags img {
+  display: block;
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  margin: auto;
+}
+
+/* WORLD MAP */
+
 .visitor-map {
   max-width: 820px;
-  margin: 0 auto;
+  margin: 18px auto 0;
   padding: 12px;
   background: white;
   border: 1px solid #e3ebef;
@@ -364,8 +451,7 @@
   width: 100%;
   max-width: 790px;
   height: auto;
-  margin: 0 auto;
-  border: 0;
+  margin: auto;
 }
 
 .visitor-map-caption {
@@ -403,7 +489,7 @@
   }
 
   .home-hero-logo img {
-    width: min(100%, 210px);
+    width: min(100%,210px);
   }
 
   .home-intro {
@@ -490,8 +576,20 @@
     padding: 30px 12px;
   }
 
+  .visitor-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .visitor-widget {
+    padding: 15px;
+  }
+
   .visitor-map {
     padding: 7px;
+  }
+
+  .home-action-group {
+    gap: 7px;
   }
 
   .footer-top {
@@ -505,6 +603,7 @@
     transition: none !important;
   }
 }
+
 </style>
 </head>
 
@@ -595,7 +694,7 @@
 
       </div>
 
-      <!-- WEN LAB LOGO – RIGHT SIDE -->
+      <!-- WEN LAB LOGO ON RIGHT -->
 
       <div class="home-hero-logo">
         <img src="assets/wen-lab-logo.webp"
@@ -639,7 +738,12 @@
           partners.
         </p>
 
-        <a href="about.html">Discover WEN LAB →</a>
+        <div class="home-action-group">
+          <a href="about.html" class="home-action-link">
+            Discover WEN LAB
+          </a>
+        </div>
+
       </div>
 
     </div>
@@ -716,9 +820,11 @@
 
       </div>
 
-      <p style="margin-top:18px;">
-        <a href="research.html">Explore all research directions →</a>
-      </p>
+      <div class="home-action-group">
+        <a href="research.html" class="home-action-link">
+          Explore All Research Directions
+        </a>
+      </div>
 
     </div>
 
@@ -805,7 +911,7 @@
 
   </section>
 
-  <!-- COLLABORATION -->
+  <!-- COLLABORATION AND OPPORTUNITIES -->
 
   <section class="section">
 
@@ -829,13 +935,17 @@
           research opportunities and ongoing projects.
         </p>
 
-        <p>
-          <a href="collaborators.html">Funding Agencies &amp; Collaborators →</a>
-        </p>
+        <div class="home-action-group">
 
-        <p>
-          <a href="opportunities.html">Explore Opportunities →</a>
-        </p>
+          <a href="collaborators.html" class="home-action-link">
+            Funding Agencies &amp; Collaborators
+          </a>
+
+          <a href="opportunities.html" class="home-action-link">
+            Explore Opportunities
+          </a>
+
+        </div>
 
       </div>
 
@@ -843,7 +953,9 @@
 
   </section>
 
-  <!-- VISITOR STATISTICS -->
+  <!-- =====================================================
+       VISITOR STATISTICS AND GLOBAL REACH
+       ===================================================== -->
 
   <section class="visitor-statistics">
 
@@ -853,11 +965,62 @@
         <p class="eyebrow">OUR GLOBAL REACH</p>
         <h2>Visitors Around the World</h2>
         <p>
-          Exploring the global reach of the Water–Energy–Food
-          Nexus Lab. Visitor locations are shown approximately
-          by country and region.
+          Connecting research, innovation and engineering
+          across countries and continents.
         </p>
       </div>
+
+      <!-- COUNTER AND COUNTRY FLAGS -->
+
+      <div class="visitor-dashboard">
+
+        <!-- LIVE VISITOR COUNTER -->
+
+        <div class="visitor-widget visitor-counter">
+
+          <h3>Visitor Statistics</h3>
+
+          <a
+            href="https://www.visitordots.com/details/vd_muWNJEHLNyNlYwp1b3pdzYSW"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View detailed visitor statistics"
+          >
+            <img
+              src="https://map.visitordots.com/counter/166453908838511.svg?size=medium&amp;theme=light"
+              width="300"
+              height="96"
+              alt="Visitor statistics for WEN LAB"
+              loading="lazy"
+            >
+          </a>
+
+        </div>
+
+        <!-- VISITOR COUNTRIES -->
+
+        <div class="visitor-widget visitor-flags">
+
+          <h3>Countries Reaching WEN LAB</h3>
+
+          <a
+            href="https://www.visitordots.com/details/vd_muWNJEHLNyNlYwp1b3pdzYSW"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View visitor locations by country"
+          >
+            <img
+              src="https://map.visitordots.com/flags/166453908838511.svg?columns=4&amp;max=24&amp;theme=light"
+              alt="Visitor locations by country for WEN LAB"
+              loading="lazy"
+            >
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- WORLD VISITOR MAP -->
 
       <div class="visitor-map">
 
@@ -865,7 +1028,7 @@
           href="https://www.visitordots.com/details/vd_muWNJEHLNyNlYwp1b3pdzYSW"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="View detailed WEN Lab visitor statistics"
+          aria-label="View detailed WEN LAB visitor map"
         >
           <img
             src="https://map.visitordots.com/vmap/166453908838511.png"
@@ -878,7 +1041,7 @@
 
       <p class="visitor-map-caption">
         Visitor locations are approximate.
-        View detailed visitor statistics on VisitorDots.
+        Country coverage and visitor statistics are provided by VisitorDots.
       </p>
 
     </div>
