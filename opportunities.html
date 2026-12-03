@@ -1,1 +1,565 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Water–Energy–Food Nexus Lab at BITS Pilani, Goa Campus. Research in membrane technology, sustainable water and energy systems, bioprocesses, AI and digital twins."><meta name="theme-color" content="#073b63"><title>Opportunities | WEN LAB</title><link rel="icon" href="assets/wen-lab-logo.webp"><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><img src="assets/wen-lab-logo.webp" alt="WEN LAB logo"><span><b>WEN LAB</b><small>Water–Energy–Food Nexus Lab</small></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="facilities.html">Technologies</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="opportunities.html" aria-current="page">Opportunities</a><a href="contact.html">Contact</a></nav></header><main id="main"><section class="page-hero"><p class="eyebrow">JOIN THE CONVERSATION</p><h1>Opportunities</h1><p class="lead">Work with us on interdisciplinary research at the water–energy–food nexus.</p></section><section class="section"><div class="cards two"><article class="card"><h3>PhD & research scholars</h3><p>Prospective researchers interested in membrane technology, bioprocess engineering, sustainability, thermodynamics, AI and digital twins are welcome to explore potential research alignment.</p></article><article class="card"><h3>Student projects & internships</h3><p>We welcome motivated undergraduate and postgraduate students interested in experimental, computational and translational research.</p></article><article class="card"><h3>Industry collaboration</h3><p>We are interested in technology development, joint research, process intensification, pilot demonstrations and problem-led collaborations.</p></article><article class="card"><h3>Academic partnerships</h3><p>Potential collaborations include joint proposals, visiting researchers, shared facilities, co-supervision and interdisciplinary projects.</p></article></div><div class="cta space-top"><div><p class="eyebrow">INTERESTED?</p><h2>Tell us what you would like to work on.</h2><p>Use the contact page to introduce yourself and your research interests.</p></div><a class="btn light" href="contact.html">Contact WEN LAB →</a></div></section></main><footer class="footer"><div class="footer-top"><div class="footer-brand"><img src="assets/wen-lab-logo.webp" alt=""><div><b>WEN LAB</b><p>Water–Energy–Food Nexus Lab<br>People · Technology · Solutions</p></div></div><div><b>Explore</b><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="opportunities.html">Opportunities</a></div><div><b>Location</b><p>BITS Pilani, K K Birla Goa Campus<br>Goa 403726, India</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus</span><span>Built for research, collaboration and impact.</span></div></footer><script src="script.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore PhD, student project, internship and research collaboration opportunities at WEN LAB, BITS Pilani Goa Campus.">
+<meta name="theme-color" content="#073b63">
+
+<title>Opportunities | WEN LAB</title>
+
+<link rel="icon" href="assets/wen-lab-logo.webp">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+
+/* HERO */
+
+.opportunity-hero {
+  padding:65px 7%;
+  background:linear-gradient(120deg,#edf7fa,#ffffff,#eff8f2);
+  border-bottom:1px solid #dce8ed;
+}
+
+.opportunity-hero .eyebrow {
+  color:#27856f;
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.14em;
+}
+
+.opportunity-hero h1 {
+  color:#073b63;
+  font-size:clamp(2.5rem,5vw,4rem);
+  line-height:1.12;
+  margin:15px 0;
+}
+
+.opportunity-hero .lead {
+  color:#526c7d;
+  max-width:750px;
+  font-size:1.05rem;
+  line-height:1.8;
+}
+
+/* OPPORTUNITY CARDS */
+
+.opportunity-heading {
+  margin-bottom:25px;
+}
+
+.opportunity-heading h2 {
+  color:#073b63;
+  font-size:1.8rem;
+  margin:8px 0;
+}
+
+.opportunity-heading p {
+  color:#647986;
+  line-height:1.7;
+  max-width:750px;
+}
+
+.opportunity-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+
+.opportunity-card {
+  padding:23px 20px;
+  border:1px solid #dce8ed;
+  border-radius:14px;
+  background:linear-gradient(155deg,#ffffff,#f7fbfa);
+  transition:.2s ease;
+}
+
+.opportunity-card:hover {
+  transform:translateY(-4px);
+  border-color:#8bc9c1;
+  box-shadow:0 10px 25px rgba(7,59,99,.08);
+}
+
+.opportunity-icon {
+  width:43px;
+  height:43px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#eaf5f2;
+  border-radius:11px;
+  color:#087da5;
+  font-size:1.4rem;
+  margin-bottom:17px;
+}
+
+.opportunity-card h3 {
+  color:#073b63;
+  font-size:1.05rem;
+  margin:0 0 10px;
+}
+
+.opportunity-card p {
+  color:#627986;
+  font-size:.86rem;
+  line-height:1.7;
+  margin:0;
+}
+
+/* APPLICATION PANEL */
+
+.application-panel {
+  position:relative;
+  overflow:hidden;
+  margin-top:48px;
+  padding:38px;
+  border-radius:17px;
+  background:linear-gradient(115deg,#073b63,#087da5);
+  color:white;
+}
+
+.application-panel::after {
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  right:-75px;
+  top:-110px;
+  box-shadow:0 0 0 25px rgba(255,255,255,.035),
+             0 0 0 55px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+
+.application-content {
+  position:relative;
+  z-index:1;
+  max-width:750px;
+}
+
+.application-panel .eyebrow {
+  color:#a9ddd5;
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.13em;
+}
+
+.application-panel h2 {
+  color:white;
+  font-size:clamp(1.7rem,3vw,2.3rem);
+  margin:12px 0;
+}
+
+.application-panel p {
+  color:#d7e9f1;
+  font-size:.96rem;
+  line-height:1.8;
+}
+
+.application-steps {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:22px 0 25px;
+}
+
+.application-step {
+  padding:9px 13px;
+  border:1px solid rgba(255,255,255,.23);
+  border-radius:25px;
+  color:white;
+  font-size:.79rem;
+  background:rgba(255,255,255,.08);
+}
+
+.apply-button {
+  display:inline-block;
+  padding:14px 24px;
+  border-radius:8px;
+  background:white;
+  color:#073b63;
+  font-weight:800;
+  font-size:.92rem;
+  text-decoration:none;
+  transition:.2s ease;
+}
+
+.apply-button:hover {
+  background:#e5f4ef;
+  transform:translateY(-2px);
+}
+
+.application-email {
+  margin-top:17px;
+  font-size:.83rem !important;
+}
+
+.application-email a {
+  color:white;
+  font-weight:750;
+}
+
+/* RESEARCH THEMES */
+
+.theme-section {
+  margin-top:48px;
+}
+
+.theme-section h2 {
+  color:#073b63;
+  font-size:1.55rem;
+  margin-bottom:17px;
+}
+
+.theme-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.theme-item {
+  padding:15px 17px;
+  background:#f2f8f8;
+  border:1px solid #dce9e8;
+  border-radius:10px;
+  color:#31596a;
+  font-size:.85rem;
+  font-weight:650;
+}
+
+/* FOOTNOTE */
+
+.opportunity-note {
+  margin-top:38px;
+  padding:20px 22px;
+  background:#f2f8fa;
+  border-left:4px solid #087da5;
+  color:#607486;
+  font-size:.87rem;
+  line-height:1.7;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+  .opportunity-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:650px) {
+  .opportunity-hero {
+    padding:45px 22px;
+  }
+
+  .opportunity-grid,
+  .theme-grid {
+    grid-template-columns:1fr;
+  }
+
+  .application-panel {
+    padding:27px 22px;
+  }
+
+  .application-steps {
+    gap:8px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .opportunity-card,
+  .apply-button {
+    transition:none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+<a class="brand" href="index.html">
+<img src="assets/wen-lab-logo.webp" alt="WEN LAB logo">
+<span>
+<b>WEN LAB</b>
+<small>Water–Energy–Food Nexus Lab</small>
+</span>
+</a>
+
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+<nav class="nav">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="research.html">Research</a>
+<a href="projects.html">Projects</a>
+<a href="facilities.html">Technologies</a>
+<a href="people.html">People</a>
+<a href="publications.html">Publications</a>
+<a href="opportunities.html" aria-current="page">Opportunities</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+</header>
+
+
+<main id="main">
+
+<!-- HERO -->
+
+<section class="opportunity-hero">
+
+<p class="eyebrow">JOIN THE WEN LAB COMMUNITY</p>
+
+<h1>Opportunities</h1>
+
+<p class="lead">
+Are you passionate about research, innovation and solving
+real-world engineering challenges? Join us in developing
+sustainable technologies at the intersection of water,
+energy, food and advanced engineering.
+</p>
+
+</section>
+
+
+<section class="section">
+
+<!-- OPPORTUNITIES -->
+
+<div class="opportunity-heading">
+
+<p class="eyebrow">EXPLORE OPPORTUNITIES</p>
+
+<h2>Find Your Research Pathway</h2>
+
+<p>
+We welcome motivated students, researchers and organisations
+from across the world who share our interest in interdisciplinary
+research and technology development.
+</p>
+
+</div>
+
+
+<div class="opportunity-grid">
+
+<article class="opportunity-card">
+
+<div class="opportunity-icon">🎓</div>
+
+<h3>PhD & Research Scholars</h3>
+
+<p>
+Prospective PhD scholars and researchers interested in
+fundamental and applied research in chemical engineering,
+membrane technology, sustainability and computational science.
+</p>
+
+</article>
+
+
+<article class="opportunity-card">
+
+<div class="opportunity-icon">🔬</div>
+
+<h3>Student Projects & Internships</h3>
+
+<p>
+Undergraduate and postgraduate students interested in
+research projects, experimental investigations, modelling,
+simulation and technology development.
+</p>
+
+</article>
+
+
+<article class="opportunity-card">
+
+<div class="opportunity-icon">🏭</div>
+
+<h3>Industry Collaboration</h3>
+
+<p>
+Opportunities for joint research, technology development,
+process intensification, pilot demonstrations and
+industry-driven engineering solutions.
+</p>
+
+</article>
+
+
+<article class="opportunity-card">
+
+<div class="opportunity-icon">🌐</div>
+
+<h3>Academic Partnerships</h3>
+
+<p>
+Joint research proposals, visiting researchers,
+co-supervision, international collaborations
+and shared research initiatives.
+</p>
+
+</article>
+
+</div>
+
+
+<!-- APPLICATION SECTION -->
+
+<section class="application-panel">
+
+<div class="application-content">
+
+<p class="eyebrow">TAKE THE FIRST STEP</p>
+
+<h2>Interested in joining WEN LAB?</h2>
+
+<p>
+We have made the application process simple.
+Just upload your CV, tell us what you would like
+to work on, explain why you are interested in WEN LAB
+and let us know your preferred duration.
+</p>
+
+<div class="application-steps">
+
+<span class="application-step">01 · Upload your CV</span>
+
+<span class="application-step">02 · Select research interests</span>
+
+<span class="application-step">03 · Tell us why WEN LAB</span>
+
+<span class="application-step">04 · Specify duration</span>
+
+</div>
+
+<!-- REPLACE THE URL BELOW WITH YOUR PUBLISHED TALLY FORM URL -->
+
+<a
+class="apply-button"
+href="YOUR_TALLY_FORM_URL"
+target="_blank"
+rel="noopener noreferrer"
+>
+Apply to WEN LAB →
+</a>
+
+<p class="application-email">
+Applications and enquiries:
+<a href="mailto:anirbanr@goa.bits-pilani.ac.in">
+anirbanr@goa.bits-pilani.ac.in
+</a>
+</p>
+
+</div>
+
+</section>
+
+
+<!-- RESEARCH THEMES -->
+
+<section class="theme-section">
+
+<p class="eyebrow">RESEARCH AT WEN LAB</p>
+
+<h2>Areas You Can Work On</h2>
+
+<div class="theme-grid">
+
+<div class="theme-item">01 · Advanced Membrane Technologies</div>
+
+<div class="theme-item">02 · Algal Bioprocesses & Bioenergy</div>
+
+<div class="theme-item">03 · AI, Machine Learning & Digital Twins</div>
+
+<div class="theme-item">04 · Sustainable Water & Energy Systems</div>
+
+<div class="theme-item">05 · Sustainable Biomanufacturing</div>
+
+<div class="theme-item">06 · Interdisciplinary Research</div>
+
+</div>
+
+</section>
+
+
+<!-- NOTE -->
+
+<div class="opportunity-note">
+
+<strong>Interested in something beyond these areas?</strong>
+
+We also welcome interdisciplinary research ideas and
+collaborations. You are encouraged to describe your
+interests in the application form.
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="footer-top">
+
+<div class="footer-brand">
+
+<img src="assets/wen-lab-logo.webp" alt="WEN LAB">
+
+<div>
+<b>WEN LAB</b>
+<p>
+Water–Energy–Food Nexus Lab<br>
+People · Technology · Solutions
+</p>
+</div>
+
+</div>
+
+<div>
+<b>Explore</b>
+<a href="research.html">Research</a>
+<a href="projects.html">Projects</a>
+<a href="opportunities.html">Opportunities</a>
+</div>
+
+<div>
+<b>Location</b>
+<p>
+BITS Pilani, K K Birla Goa Campus<br>
+Goa 403726, India
+</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>
+© <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus
+</span>
+
+<span>Built for research, collaboration and impact.</span>
+
+</div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
