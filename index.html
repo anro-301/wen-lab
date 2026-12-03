@@ -1,36 +1,736 @@
 
-<!-- ===================================================== -->
-<!-- VISITOR STATISTICS -->
-<!-- ===================================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<section class="visitor-statistics section">
-  <div class="container">
-    <div class="section-heading">
-      <h2>Our Global Reach</h2>
+<title>WEN LAB | Water–Energy–Food Nexus Lab</title>
+
+<meta name="description" content="Water–Energy–Food Nexus Lab at BITS Pilani, Goa Campus. Research in membrane technologies, sustainable water and energy systems, algal bioprocesses, digital twins and sustainable biomanufacturing.">
+
+<link rel="stylesheet" href="styles.css">
+
+<style>
+/* =====================================================
+   HOMEPAGE-SPECIFIC STYLES
+   ===================================================== */
+
+.home-hero {
+  padding: 85px 7%;
+  background: linear-gradient(120deg,#073b63,#087da5);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-hero-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.home-hero .eyebrow {
+  color: #a9e0c5;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.home-hero h1 {
+  max-width: 850px;
+  color: white;
+  font-size: clamp(2.4rem,5vw,4.4rem);
+  line-height: 1.12;
+  margin: 18px 0;
+}
+
+.home-hero .lead {
+  max-width: 780px;
+  color: #e1eff5;
+  font-size: 1.12rem;
+  line-height: 1.85;
+}
+
+.hero-accent {
+  width: 65px;
+  height: 4px;
+  background: #72c49b;
+  margin: 25px 0;
+  border-radius: 5px;
+}
+
+.home-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.home-hero-links a {
+  display: inline-block;
+  padding: 12px 21px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 750;
+  background: white;
+  color: #073b63;
+}
+
+.home-hero-links a.secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.65);
+  color: white;
+}
+
+.home-intro {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 45px;
+  align-items: start;
+}
+
+.home-intro h2 {
+  color: #073b63;
+  font-size: 2rem;
+}
+
+.home-intro p {
+  color: #536b7b;
+  line-height: 1.85;
+}
+
+.home-section-heading {
+  max-width: 780px;
+  margin-bottom: 30px;
+}
+
+.home-section-heading .eyebrow {
+  color: #27856f;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.home-section-heading h2 {
+  color: #073b63;
+  font-size: clamp(1.7rem,3vw,2.4rem);
+}
+
+.home-section-heading p {
+  color: #607486;
+  line-height: 1.8;
+}
+
+.home-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+
+.home-theme-card {
+  padding: 25px;
+  border: 1px solid #e0e9ed;
+  border-radius: 13px;
+  background: white;
+  box-shadow: 0 5px 18px rgba(7,59,99,.045);
+}
+
+.home-theme-card .theme-number {
+  color: #27856f;
+  font-size: 1.8rem;
+  font-weight: 850;
+}
+
+.home-theme-card h3 {
+  color: #073b63;
+  font-size: 1.12rem;
+  margin: 12px 0;
+}
+
+.home-theme-card p {
+  color: #607486;
+  font-size: .9rem;
+  line-height: 1.75;
+}
+
+.home-impact {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.home-impact-card {
+  padding: 25px;
+  border-radius: 12px;
+  background: #f2f8fa;
+  border-top: 3px solid #27856f;
+}
+
+.home-impact-card h3 {
+  color: #073b63;
+  margin-bottom: 10px;
+}
+
+.home-impact-card p {
+  color: #607486;
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
+.home-closing {
+  padding: 40px;
+  background: #073b63;
+  border-radius: 15px;
+  color: white;
+}
+
+.home-closing h2 {
+  color: white;
+}
+
+.home-closing p {
+  color: #dceaf1;
+  line-height: 1.8;
+  max-width: 850px;
+}
+
+.home-closing a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 20px;
+  border-radius: 7px;
+  background: white;
+  color: #073b63;
+  text-decoration: none;
+  font-weight: 750;
+}
+
+/* =====================================================
+   VISITOR STATISTICS
+   ===================================================== */
+
+.visitor-statistics {
+  padding: 65px 20px;
+  background: #f5f8fa;
+  text-align: center;
+}
+
+.visitor-statistics .section-heading {
+  max-width: 800px;
+  margin: 0 auto 28px;
+}
+
+.visitor-statistics .section-heading h2 {
+  color: #073b63;
+}
+
+.visitor-statistics .section-heading p {
+  color: #607486;
+  line-height: 1.8;
+}
+
+.visitor-map {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 18px;
+  background: white;
+  border: 1px solid #e3ebef;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(7,59,99,.07);
+}
+
+.visitor-map img {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin: 0 auto;
+  border: 0;
+}
+
+.visitor-map-caption {
+  margin-top: 15px;
+  color: #647986;
+  font-size: .85rem;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+   ===================================================== */
+
+@media(max-width:850px) {
+  .home-intro {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .home-theme-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .home-impact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:600px) {
+  .home-hero {
+    padding: 55px 22px;
+  }
+
+  .home-theme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-closing {
+    padding: 25px;
+  }
+
+  .visitor-statistics {
+    padding: 40px 12px;
+  }
+
+  .visitor-map {
+    padding: 8px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SKIP LINK
+     ===================================================== -->
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- =====================================================
+     HEADER AND MAIN NAVIGATION
+     ===================================================== -->
+
+<header class="site-header">
+
+  <a class="brand" href="index.html">
+    <img src="assets/wen-lab-logo.webp" alt="WEN LAB logo">
+    <span>
+      <b>WEN LAB</b>
+      <small>Water–Energy–Food Nexus Lab</small>
+    </span>
+  </a>
+
+  <button class="menu-toggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false">☰</button>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="research.html">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="facilities.html">Technologies</a>
+    <a href="people.html">People</a>
+    <a href="publications.html">Publications</a>
+    <a href="collaborators.html">Funding Agencies &amp; Collaborators</a>
+    <a href="opportunities.html">Opportunities</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+</header>
+
+<!-- =====================================================
+     MAIN HOMEPAGE CONTENT
+     ===================================================== -->
+
+<main id="main">
+
+  <!-- HERO -->
+
+  <section class="home-hero">
+    <div class="home-hero-inner">
+
+      <p class="eyebrow">
+        WATER · ENERGY · FOOD · SUSTAINABILITY
+      </p>
+
+      <h1>
+        Engineering Sustainable Solutions at the
+        Water–Energy–Food Nexus
+      </h1>
+
+      <div class="hero-accent"></div>
+
+      <p class="lead">
+        WEN LAB is a chemical engineering research group at
+        BITS Pilani, K K Birla Goa Campus, working at the
+        intersection of membrane science, sustainable water
+        and energy systems, bioprocess engineering,
+        thermodynamics and intelligent technologies.
+      </p>
+
+      <p class="lead">
+        Our work connects fundamental engineering science
+        with technology development, translational research
+        and real-world applications.
+      </p>
+
+      <div class="home-hero-links">
+        <a href="research.html">Explore Our Research</a>
+        <a href="projects.html" class="secondary">Research Projects</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT THE LAB -->
+
+  <section class="section">
+    <div class="container home-intro">
+
+      <div>
+        <p class="eyebrow">ABOUT THE LAB</p>
+        <h2>Science. Engineering. Translation.</h2>
+      </div>
+
+      <div>
+        <p class="large-copy">
+          WEN LAB works towards developing science-led,
+          engineering-driven and deployable solutions that
+          improve the sustainability, resilience and efficiency
+          of interconnected water, energy and food systems.
+        </p>
+
+        <p>
+          Our research spans materials, membranes, thermodynamics,
+          process systems, bioprocesses and digital technologies.
+          We combine fundamental understanding with experimental
+          investigations, mathematical modelling, computational
+          approaches and industry engagement.
+        </p>
+
+        <p>
+          We value rigorous engineering, measurable impact and
+          collaborations with academic, industrial and societal
+          partners.
+        </p>
+
+        <a href="about.html">Discover WEN LAB →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESEARCH THEMES -->
+
+  <section class="section tint">
+
+    <div class="container">
+
+      <div class="home-section-heading">
+        <p class="eyebrow">WHAT WE INVESTIGATE</p>
+        <h2>Our Research Themes</h2>
+        <p>
+          Connecting engineering fundamentals, advanced materials
+          and intelligent systems to address complex sustainability
+          challenges across the Water–Energy–Food Nexus.
+        </p>
+      </div>
+
+      <div class="home-theme-grid">
+
+        <article class="home-theme-card">
+          <div class="theme-number">01</div>
+          <h3>Advanced Membrane Technologies</h3>
+          <p>
+            Polymeric and ceramic membranes, microfiltration,
+            ultrafiltration, responsive membranes, membrane
+            bioreactors, desalination and process intensification.
+          </p>
+        </article>
+
+        <article class="home-theme-card">
+          <div class="theme-number">02</div>
+          <h3>Algal Bioprocesses &amp; Bioenergy</h3>
+          <p>
+            Microalgae, photobioreactors, wastewater treatment,
+            membrane-integrated algal bioreactors, biomass
+            valorisation and biofuel.
+          </p>
+        </article>
+
+        <article class="home-theme-card">
+          <div class="theme-number">03</div>
+          <h3>AI, Machine Learning &amp; Digital Twins</h3>
+          <p>
+            Physics-based and data-driven digital twins,
+            process modelling, machine learning, monitoring,
+            prediction and optimisation.
+          </p>
+        </article>
+
+        <article class="home-theme-card">
+          <div class="theme-number">04</div>
+          <h3>Sustainable Water &amp; Energy Systems</h3>
+          <p>
+            Solar-powered reverse osmosis, decentralised
+            treatment, water access, energy-efficient separation
+            and integrated water–energy systems.
+          </p>
+        </article>
+
+        <article class="home-theme-card">
+          <div class="theme-number">05</div>
+          <h3>Sustainable Biomanufacturing</h3>
+          <p>
+            Bioreactors, agitated vessels, mixing, aeration,
+            oxygen transfer, thermal management and
+            resource-efficient cultivated meat production.
+          </p>
+        </article>
+
+      </div>
+
+      <p style="margin-top:25px;">
+        <a href="research.html">Explore all research directions →</a>
+      </p>
+
+    </div>
+  </section>
+
+  <!-- RESEARCH AND TECHNOLOGY IMPACT -->
+
+  <section class="section">
+
+    <div class="container">
+
+      <div class="home-section-heading">
+        <p class="eyebrow">FROM KNOWLEDGE TO APPLICATION</p>
+        <h2>Research, Technology &amp; Impact</h2>
+        <p>
+          We seek to bridge the gap between fundamental
+          engineering research and deployable technologies.
+        </p>
+      </div>
+
+      <div class="home-impact">
+
+        <article class="home-impact-card">
+          <h3>Research &amp; Development</h3>
+          <p>
+            Fundamental and applied research in membrane
+            technology, transport phenomena, thermodynamics,
+            sustainable processes and bioprocess engineering.
+          </p>
+        </article>
+
+        <article class="home-impact-card">
+          <h3>Technology Development</h3>
+          <p>
+            Engineering prototypes, integrated treatment systems,
+            process equipment, digital monitoring and
+            technology validation.
+          </p>
+        </article>
+
+        <article class="home-impact-card">
+          <h3>Industry &amp; Societal Translation</h3>
+          <p>
+            Collaborative research, industrial partnerships,
+            field deployment, entrepreneurship and
+            solutions for real-world challenges.
+          </p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section class="section tint">
+
+    <div class="container">
+
+      <div class="home-section-heading">
+        <p class="eyebrow">OUR RESEARCH PORTFOLIO</p>
+        <h2>Projects &amp; Collaborations</h2>
+        <p>
+          Our research is supported by collaborative projects
+          spanning sustainable energy, water security,
+          advanced membranes and environmental technologies.
+        </p>
+      </div>
+
+      <div class="home-closing">
+        <h2>Research with a Purpose</h2>
+        <p>
+          Through funded research, academic collaborations
+          and industry partnerships, WEN LAB works to translate
+          engineering knowledge into solutions with practical
+          and societal relevance.
+        </p>
+        <a href="projects.html">Explore Research Projects</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COLLABORATION -->
+
+  <section class="section">
+
+    <div class="container home-intro">
+
+      <div>
+        <p class="eyebrow">WORK WITH US</p>
+        <h2>Collaboration &amp; Opportunities</h2>
+      </div>
+
+      <div>
+        <p>
+          We welcome interactions with researchers, students,
+          industry partners, funding agencies and organisations
+          interested in sustainable technologies and
+          interdisciplinary engineering research.
+        </p>
+
+        <p>
+          Explore our academic and industry collaborations,
+          research opportunities and ongoing projects.
+        </p>
+
+        <p>
+          <a href="collaborators.html">Funding Agencies &amp; Collaborators →</a>
+        </p>
+
+        <p>
+          <a href="opportunities.html">Explore Opportunities →</a>
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================
+       VISITOR STATISTICS
+       ===================================================== -->
+
+  <section class="visitor-statistics">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <p class="eyebrow">OUR GLOBAL REACH</p>
+        <h2>Visitors Around the World</h2>
+        <p>
+          Exploring the global reach of the Water–Energy–Food
+          Nexus Lab. Visitor locations are shown approximately
+          by country and region.
+        </p>
+      </div>
+
+      <div class="visitor-map">
+
+        <a
+          href="https://www.visitordots.com/details/vd_muWNJEHLNyNlYwp1b3pdzYSW"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View detailed WEN Lab visitor statistics"
+        >
+          <img
+            src="https://map.visitordots.com/vmap/166453908838511.png"
+            alt="World map showing geographical distribution of WEN LAB website visitors"
+            loading="lazy"
+          >
+        </a>
+
+      </div>
+
+      <p class="visitor-map-caption">
+        Visitor locations are approximate.
+        View detailed visitor statistics on VisitorDots.
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
+<footer class="footer">
+
+  <div class="footer-top">
+
+    <div class="footer-brand">
+      <img src="assets/wen-lab-logo.webp" alt="WEN LAB logo">
+      <div>
+        <b>WEN LAB</b>
+        <p>
+          Water–Energy–Food Nexus Lab<br>
+          People · Technology · Solutions
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <b>Explore</b>
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="facilities.html">Technologies</a>
+      <a href="people.html">People</a>
+      <a href="publications.html">Publications</a>
+      <a href="collaborators.html">Funding Agencies &amp; Collaborators</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div>
+      <b>Location</b>
       <p>
-        Exploring the global reach of the Water–Energy–Food Nexus Lab.
-        Visitor locations are shown approximately by country and region.
+        Department of Chemical Engineering<br>
+        BITS Pilani, K K Birla Goa Campus<br>
+        Goa 403726, India
       </p>
     </div>
 
-    <div class="visitor-map">
-      <a
-        href="https://www.visitordots.com/details/vd_muWNJEHLNyNlYwp1b3pdzYSW"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="View detailed WEN Lab visitor statistics"
-      >
-        <img
-          src="https://map.visitordots.com/vmap/166453908838511.png"
-          alt="World map showing geographical distribution of WEN Lab website visitors"
-          loading="lazy"
-        >
-      </a>
-    </div>
-
-    <p class="visitor-map-caption">
-      Visitor locations are approximate. View detailed visitor statistics
-      on VisitorDots.
-    </p>
   </div>
-</section>
+
+  <div class="footer-bottom">
+    <span>
+      © <span id="year"></span> WEN LAB · BITS Pilani, Goa Campus
+    </span>
+    <span>Built for research, collaboration and impact.</span>
+  </div>
+
+</footer>
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+
+<script src="script.js"></script>
+
+<script>
+/* Automatically update copyright year */
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
