@@ -14,12 +14,21 @@
 
 <style>
 
-/* HERO */
+/* HERO: TWO-COLUMN LAYOUT */
 
 .opportunity-hero {
-  padding:65px 7%;
+  padding:55px 7%;
   background:linear-gradient(120deg,#edf7fa,#ffffff,#eff8f2);
   border-bottom:1px solid #dce8ed;
+}
+
+.opportunity-hero-inner {
+  display:grid;
+  grid-template-columns:1.35fr 0.9fr;
+  align-items:center;
+  gap:55px;
+  max-width:1450px;
+  margin:0 auto;
 }
 
 .opportunity-hero .eyebrow {
@@ -38,9 +47,107 @@
 
 .opportunity-hero .lead {
   color:#526c7d;
-  max-width:750px;
+  max-width:650px;
   font-size:1.05rem;
   line-height:1.8;
+  margin:0;
+}
+
+/* APPLICATION PANEL */
+
+.application-panel {
+  position:relative;
+  overflow:hidden;
+  margin:0;
+  padding:32px;
+  border-radius:17px;
+  background:linear-gradient(135deg,#073b63,#087da5);
+  color:white;
+  box-shadow:0 12px 30px rgba(7,59,99,.13);
+}
+
+.application-panel::after {
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  right:-75px;
+  top:-110px;
+  box-shadow:0 0 0 25px rgba(255,255,255,.035),
+             0 0 0 55px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+
+.application-content {
+  position:relative;
+  z-index:1;
+}
+
+.application-panel .eyebrow {
+  color:#a9ddd5;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.13em;
+  margin:0 0 12px;
+}
+
+.application-panel h2 {
+  color:white;
+  font-size:clamp(1.55rem,2.3vw,2rem);
+  line-height:1.25;
+  margin:10px 0;
+}
+
+.application-panel p {
+  color:#d7e9f1;
+  font-size:.9rem;
+  line-height:1.7;
+}
+
+.application-steps {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:19px 0 22px;
+}
+
+.application-step {
+  padding:8px 11px;
+  border:1px solid rgba(255,255,255,.23);
+  border-radius:25px;
+  color:white;
+  font-size:.75rem;
+  background:rgba(255,255,255,.08);
+}
+
+.apply-button {
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:8px;
+  background:white;
+  color:#073b63;
+  font-weight:800;
+  font-size:.92rem;
+  text-decoration:none;
+  transition:.2s ease;
+}
+
+.apply-button:hover {
+  background:#e5f4ef;
+  transform:translateY(-2px);
+}
+
+.application-email {
+  margin-top:15px;
+  font-size:.79rem !important;
+  overflow-wrap:anywhere;
+}
+
+.application-email a {
+  color:white;
+  font-weight:750;
 }
 
 /* OPPORTUNITY CARDS */
@@ -107,100 +214,6 @@
   margin:0;
 }
 
-/* APPLICATION PANEL */
-
-.application-panel {
-  position:relative;
-  overflow:hidden;
-  margin-top:48px;
-  padding:38px;
-  border-radius:17px;
-  background:linear-gradient(115deg,#073b63,#087da5);
-  color:white;
-}
-
-.application-panel::after {
-  content:"";
-  position:absolute;
-  width:260px;
-  height:260px;
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:50%;
-  right:-75px;
-  top:-110px;
-  box-shadow:0 0 0 25px rgba(255,255,255,.035),
-             0 0 0 55px rgba(255,255,255,.025);
-  pointer-events:none;
-}
-
-.application-content {
-  position:relative;
-  z-index:1;
-  max-width:750px;
-}
-
-.application-panel .eyebrow {
-  color:#a9ddd5;
-  font-size:.75rem;
-  font-weight:800;
-  letter-spacing:.13em;
-}
-
-.application-panel h2 {
-  color:white;
-  font-size:clamp(1.7rem,3vw,2.3rem);
-  margin:12px 0;
-}
-
-.application-panel p {
-  color:#d7e9f1;
-  font-size:.96rem;
-  line-height:1.8;
-}
-
-.application-steps {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin:22px 0 25px;
-}
-
-.application-step {
-  padding:9px 13px;
-  border:1px solid rgba(255,255,255,.23);
-  border-radius:25px;
-  color:white;
-  font-size:.79rem;
-  background:rgba(255,255,255,.08);
-}
-
-.apply-button {
-  display:inline-block;
-  padding:14px 24px;
-  border-radius:8px;
-  background:white;
-  color:#073b63;
-  font-weight:800;
-  font-size:.92rem;
-  text-decoration:none;
-  transition:.2s ease;
-}
-
-.apply-button:hover {
-  background:#e5f4ef;
-  transform:translateY(-2px);
-}
-
-.application-email {
-  margin-top:17px;
-  font-size:.83rem !important;
-}
-
-.application-email a {
-  color:white;
-  font-weight:750;
-}
-
 /* RESEARCH THEMES */
 
 .theme-section {
@@ -244,14 +257,31 @@
 /* RESPONSIVE */
 
 @media(max-width:1050px) {
+
+  .opportunity-hero-inner {
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+
   .opportunity-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
+
 }
 
-@media(max-width:650px) {
+@media(max-width:750px) {
+
   .opportunity-hero {
-    padding:45px 22px;
+    padding:42px 22px;
+  }
+
+  .opportunity-hero-inner {
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+
+  .application-panel {
+    padding:27px 22px;
   }
 
   .opportunity-grid,
@@ -259,13 +289,10 @@
     grid-template-columns:1fr;
   }
 
-  .application-panel {
-    padding:27px 22px;
-  }
-
   .application-steps {
     gap:8px;
   }
+
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -313,9 +340,13 @@
 
 <main id="main">
 
-<!-- HERO -->
+<!-- HERO WITH APPLICATION PANEL ON RIGHT -->
 
 <section class="opportunity-hero">
+
+<div class="opportunity-hero-inner">
+
+<div class="hero-intro">
 
 <p class="eyebrow">JOIN THE WEN LAB COMMUNITY</p>
 
@@ -327,6 +358,60 @@ real-world engineering challenges? Join us in developing
 sustainable technologies at the intersection of water,
 energy, food and advanced engineering.
 </p>
+
+</div>
+
+
+<!-- APPLICATION PANEL -->
+
+<section class="application-panel">
+
+<div class="application-content">
+
+<p class="eyebrow">TAKE THE FIRST STEP</p>
+
+<h2>Interested in joining WEN LAB?</h2>
+
+<p>
+We have made the application process simple.
+Just upload your CV, tell us what you would like
+to work on, explain why you are interested in WEN LAB
+and let us know your preferred duration.
+</p>
+
+<div class="application-steps">
+
+<span class="application-step">01 · Upload your CV</span>
+
+<span class="application-step">02 · Select research interests</span>
+
+<span class="application-step">03 · Tell us why WEN LAB</span>
+
+<span class="application-step">04 · Specify duration</span>
+
+</div>
+
+<a
+class="apply-button"
+href="https://tally.so/r/gbMOqJ"
+target="_blank"
+rel="noopener noreferrer"
+>
+Apply to WEN LAB →
+</a>
+
+<p class="application-email">
+Applications and enquiries:<br>
+<a href="mailto:anirbanr@goa.bits-pilani.ac.in">
+anirbanr@goa.bits-pilani.ac.in
+</a>
+</p>
+
+</div>
+
+</section>
+
+</div>
 
 </section>
 
@@ -412,58 +497,6 @@ and shared research initiatives.
 </article>
 
 </div>
-
-
-<!-- APPLICATION SECTION -->
-
-<section class="application-panel">
-
-<div class="application-content">
-
-<p class="eyebrow">TAKE THE FIRST STEP</p>
-
-<h2>Interested in joining WEN LAB?</h2>
-
-<p>
-We have made the application process simple.
-Just upload your CV, tell us what you would like
-to work on, explain why you are interested in WEN LAB
-and let us know your preferred duration.
-</p>
-
-<div class="application-steps">
-
-<span class="application-step">01 · Upload your CV</span>
-
-<span class="application-step">02 · Select research interests</span>
-
-<span class="application-step">03 · Tell us why WEN LAB</span>
-
-<span class="application-step">04 · Specify duration</span>
-
-</div>
-
-<!-- REPLACE THE URL BELOW WITH YOUR PUBLISHED TALLY FORM URL -->
-
-<a
-class="apply-button"
-href="https://tally.so/r/q5ANZd"
-target="_blank"
-rel="noopener noreferrer"
->
-Apply to WEN LAB →
-</a>
-
-<p class="application-email">
-Applications and enquiries:
-<a href="mailto:anirbanr@goa.bits-pilani.ac.in">
-anirbanr@goa.bits-pilani.ac.in
-</a>
-</p>
-
-</div>
-
-</section>
 
 
 <!-- RESEARCH THEMES -->
